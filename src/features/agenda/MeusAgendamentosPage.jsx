@@ -7,15 +7,18 @@ import { useCancelarAgendamento } from './useCancelarAgendamento';
 import { useMeusAgendamentos } from './useMeusAgendamentos';
 import * as S from './MeusAgendamentosPage.styles';
 
+const HORAS_LIMITE_GRATIS = 4;
+
 export function MeusAgendamentosPage() {
   const navigate = useNavigate();
-  const { atualizar } = useAgendamento();
+  const { atualizar, limpar } = useAgendamento();
   const { data: agendamentos, isLoading, isError } = useMeusAgendamentos();
   const { data: pets } = usePets();
   const cancelar = useCancelarAgendamento();
 
   const [aba, setAba] = useState('proximos');
   const [paraCancelar, setParaCancelar] = useState(null);
+  const [agoraCancelamento, setAgoraCancelamento] = useState(0);
   const [agora] = useState(() => Date.now());
 
   // Dicionário { [petId]: pet } para achar o pet de cada agendamento rapidamente
@@ -60,18 +63,20 @@ export function MeusAgendamentosPage() {
   }, [paraCancelar, cancelar.isPending]);
 
   function remarcar(agendamento) {
-    // Preenche o rascunho com o pet e os serviços já escolhidos para ir direto à data/hora
+    // Preenche o rascunho com o ID original para substituir sem duplicar
     atualizar({
       petId: agendamento.petId,
       servicos: agendamento.servicos,
       data: null,
       hora: null,
+      remarcarDeId: agendamento.id,
     });
     navigate('/agenda/horario');
   }
 
   function abrirModalCancelamento(agendamento) {
     cancelar.reset();
+    setAgoraCancelamento(Date.now());
     setParaCancelar(agendamento);
   }
 
@@ -82,6 +87,11 @@ export function MeusAgendamentosPage() {
     });
   }
 
+  const horasRestantes = paraCancelar
+    ? (new Date(paraCancelar.inicio).getTime() - agoraCancelamento) / (1000 * 60 * 60)
+    : 0;
+  const foraJanelaGratis = paraCancelar ? horasRestantes < HORAS_LIMITE_GRATIS : false;
+
   return (
     <S.Pagina>
       <S.Cabecalho>
@@ -90,7 +100,7 @@ export function MeusAgendamentosPage() {
           <S.Subtitulo>Acompanhe os banhos marcados ou consulte o histórico.</S.Subtitulo>
         </div>
 
-        <S.BotaoNovo to="/agenda">
+        <S.BotaoNovo to="/agenda" onClick={limpar}>
           <span className="material-symbols-outlined" aria-hidden="true">
             add
           </span>
@@ -129,7 +139,9 @@ export function MeusAgendamentosPage() {
           {proximos.length === 0 ? (
             <S.Vazio>
               <S.VazioTexto>Você não tem agendamentos marcados no momento.</S.VazioTexto>
-              <S.BotaoNovo to="/agenda">Agendar agora</S.BotaoNovo>
+              <S.BotaoNovo to="/agenda" onClick={limpar}>
+                Agendar agora
+              </S.BotaoNovo>
             </S.Vazio>
           ) : (
             proximos.map((agendamento) => (
@@ -175,9 +187,19 @@ export function MeusAgendamentosPage() {
         >
           <S.ModalCartao onClick={(e) => e.stopPropagation()}>
             <S.ModalTitulo id="titulo-cancelar">Cancelar agendamento?</S.ModalTitulo>
-            <S.ModalTexto>
-              Você pode cancelar sem custo até 4 horas antes do horário marcado.
-            </S.ModalTexto>
+
+            {foraJanelaGratis ? (
+              <S.ModalAviso role="note">
+                Faltam menos de 4 horas para o horário marcado. Cancelamentos em cima da hora
+                podem estar sujeitos a cobrança na loja conforme a política de no-show.
+              </S.ModalAviso>
+            ) : (
+              <S.ModalTexto>
+                Você está dentro do prazo gratuito (até 4 horas antes).{' '}
+                {(paraCancelar.usouPlano || paraCancelar.usouHidratacaoPlano) &&
+                  'Os créditos do seu plano usados neste agendamento serão devolvidos automaticamente.'}
+              </S.ModalTexto>
+            )}
 
             {cancelar.isError && (
               <S.ModalErro role="alert">

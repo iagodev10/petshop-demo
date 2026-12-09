@@ -5,6 +5,7 @@ import { tutorDemo } from '../../config/demo';
 import { formatarDataCurta, formatarDataHoraCurta } from '../../lib/formatarData';
 import { calcularLembretePet } from '../../lib/proximoBanho';
 import { usePets } from '../pets/usePets';
+import { useTutor } from '../pets/useTutor';
 import * as S from './LembretesPage.styles';
 
 const rotulosBadge = {
@@ -38,19 +39,21 @@ function montarTituloLembrete(pet, info) {
   return `${pet.nome} está há ${info.dias} dias sem banho`;
 }
 
-function montarSubtituloLembrete(info) {
+function montarSubtituloLembrete(info, nomeTutor) {
   if (info.status === 'agendado') {
-    return `Tutora: ${tutorDemo.nome} • Próximo em ${formatarDataHoraCurta(info.referencia)}`;
+    return `Tutor(a): ${nomeTutor} • Próximo em ${formatarDataHoraCurta(info.referencia)}`;
   }
   if (info.status === 'sem_registro') {
-    return `Tutora: ${tutorDemo.nome} • Sugira o primeiro banho`;
+    return `Tutor(a): ${nomeTutor} • Sugira o primeiro banho`;
   }
-  return `Tutora: ${tutorDemo.nome} • Último banho em ${formatarDataCurta(info.referencia)}`;
+  return `Tutor(a): ${nomeTutor} • Último banho em ${formatarDataCurta(info.referencia)}`;
 }
 
 export function LembretesPage() {
   const navigate = useNavigate();
   const { data: pets, isLoading, isError } = usePets();
+  const { data: tutor } = useTutor();
+  const nomeTutor = tutor?.nome ?? tutorDemo.nome;
 
   const itens = useMemo(() => {
     return (pets ?? [])
@@ -99,7 +102,7 @@ export function LembretesPage() {
                       <S.TituloCard>{montarTituloLembrete(pet, info)}</S.TituloCard>
                       <S.Badge $variante={info.status}>{rotulosBadge[info.status]}</S.Badge>
                     </S.LinhaTitulo>
-                    <S.Detalhe>{montarSubtituloLembrete(info)}</S.Detalhe>
+                    <S.Detalhe>{montarSubtituloLembrete(info, nomeTutor)}</S.Detalhe>
                   </S.Info>
                 </S.Esquerda>
 

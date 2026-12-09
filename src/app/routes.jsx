@@ -1,9 +1,11 @@
 import { Routes, Route } from 'react-router-dom';
 import { Layout } from '../components/layout/Layout';
 import { LayoutFoco } from '../components/layout/LayoutFoco';
+import { PaginaNaoEncontrada } from '../components/layout/PaginaNaoEncontrada';
 import { HomePage } from '../features/home/HomePage';
 import { MeusPetsPage } from '../features/pets/MeusPetsPage';
 import { CadastroPetPage } from '../features/pets/CadastroPetPage';
+import { EditarPetPage } from '../features/pets/EditarPetPage';
 import { PetCadastradoPage } from '../features/pets/PetCadastradoPage';
 import { EscolherPetPage } from '../features/agenda/EscolherPetPage';
 import { EscolherServicosPage } from '../features/agenda/EscolherServicosPage';
@@ -25,14 +27,6 @@ import { LayoutAdmin } from '../features/admin/LayoutAdmin';
 import { PainelDonoPage } from '../features/admin/PainelDonoPage';
 import { AgendaDiaPage } from '../features/admin/AgendaDiaPage';
 
-// Páginas provisórias: serão substituídas nas próximas telas
-const Provisoria = ({ titulo }) => (
-  <div>
-    <h1>{titulo}</h1>
-    <p>Em construção.</p>
-  </div>
-);
-
 export function AppRoutes() {
   return (
     <Routes>
@@ -44,7 +38,7 @@ export function AppRoutes() {
         <Route path="planos" element={<PlanosPage />} />
         <Route path="catalogo" element={<CatalogoPage />} />
         <Route path="galeria" element={<GaleriaPage />} />
-        <Route path="*" element={<Provisoria titulo="Página não encontrada" />} />
+        <Route path="*" element={<PaginaNaoEncontrada />} />
       </Route>
 
       {/* Layout de foco: formulários e fluxos, sem menu nem rodapé */}
@@ -55,6 +49,7 @@ export function AppRoutes() {
         <Route path="agenda/revisao" element={<RevisarAgendamentoPage />} />
         <Route path="agenda/confirmado/:id" element={<AgendamentoConfirmadoPage />} />
         <Route path="pets/novo" element={<CadastroPetPage />} />
+        <Route path="pets/:id/editar" element={<EditarPetPage />} />
         <Route path="pets/:id/cadastrado" element={<PetCadastradoPage />} />
         <Route path="planos/assinar" element={<AssinarPlanoPage />} />
         <Route path="assinatura" element={<AssinaturaAtivaPage />} />

@@ -1,5 +1,6 @@
 import { tutorDemo } from '../../config/demo';
 import { usePets } from './usePets';
+import { useTutor } from './useTutor';
 import { PetCard } from './PetCard';
 import { PetsVazio } from './PetsVazio';
 import * as S from './MeusPetsPage.styles';
@@ -7,12 +8,14 @@ import * as S from './MeusPetsPage.styles';
 export function MeusPetsPage() {
   // "data: pets" só renomeia o campo "data" para "pets"
   const { data: pets, isLoading, isError } = usePets();
+  const { data: tutor } = useTutor();
+  const nomeTutor = tutor?.nome ?? tutorDemo.nome;
 
   return (
     <S.Pagina>
       <S.Cabecalho>
         <div>
-          <S.Tutor>Tutora: {tutorDemo.nome}</S.Tutor>
+          <S.Tutor>Tutor(a): {nomeTutor}</S.Tutor>
           <S.Titulo>Meus pets</S.Titulo>
         </div>
 

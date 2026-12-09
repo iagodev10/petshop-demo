@@ -6,7 +6,10 @@ export function useCriarPet() {
 
   return useMutation({
     mutationFn: (dados) => petsService.criar(dados),
-    // Depois de salvar, avisa que a lista ['pets'] está velha e deve ser buscada de novo
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['pets'] }),
+    // Depois de salvar, atualiza a lista de pets e os dados do tutor
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['pets'] });
+      queryClient.invalidateQueries({ queryKey: ['tutor'] });
+    },
   });
 }

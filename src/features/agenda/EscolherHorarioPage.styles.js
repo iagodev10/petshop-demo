@@ -20,6 +20,14 @@ export const Subtitulo = styled.p`
   color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
 `;
 
+export const BannerRemarcar = styled.p`
+  ${({ theme }) => theme.tipografia.bodySm}
+  padding: ${({ theme }) => theme.espacos.sm} ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.lg};
+  background: ${({ theme }) => theme.cores.avisoContainer};
+  color: ${({ theme }) => theme.cores.sobreAvisoContainer};
+`;
+
 export const SecaoHorarios = styled.section`
   display: flex;
   flex-direction: column;

@@ -1,6 +1,5 @@
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { tutorDemo } from '../../config/demo';
 import { rotulosPorte } from '../../config/portes';
 import { servicos as catalogoServicos } from '../../config/servicos';
 import { calcularLembretePet } from '../../lib/proximoBanho';
@@ -13,6 +12,7 @@ import {
   lembreteExtraDemo,
 } from './dados/admin';
 import { petsSeed } from './dados/pets';
+import { lerTutor } from './tutor.mock';
 import { delay, lerLista } from './utils';
 
 const CHAVE_PETS = 'petshop:pets';
@@ -35,9 +35,9 @@ function montarAgendaDaData(dataIso) {
   const pets = lerLista(CHAVE_PETS, petsSeed);
   const mapaPets = Object.fromEntries(pets.map((p) => [p.id, p]));
   const agendamentos = lerAgendamentos();
+  const tutor = lerTutor();
 
   const base = dataIso === hojeIso ? [...agendaHojeDemo] : [];
-  const horariosBase = new Set(base.map((item) => item.horario));
 
   const extras = agendamentos
     .filter((ag) => ag.status !== 'cancelado')
@@ -67,12 +67,11 @@ function montarAgendaDaData(dataIso) {
         raca: pet?.raca ?? 'SRD',
         porte: rotulosPorte[pet?.porte] ?? 'Porte Médio',
         servicos: formatarServicos(ag.servicos),
-        tutorNome: tutorDemo.nome,
-        plano: !!ag.usouPlano,
+        tutorNome: tutor.nome,
+        plano: !!(ag.usouPlano || ag.usouBeneficioPlano),
         status: ag.status === 'concluido' ? 'concluido' : 'confirmado',
       };
-    })
-    .filter((item) => !horariosBase.has(item.horario));
+    });
 
   return [...base, ...extras].sort((a, b) => a.horario.localeCompare(b.horario));
 }
@@ -82,6 +81,7 @@ export const adminMock = {
     await delay();
     const hojeIso = format(new Date(), 'yyyy-MM-dd');
     const agendaHoje = montarAgendaDaData(hojeIso);
+    const tutor = lerTutor();
     const assinaturas = lerLista(CHAVE_ASSINATURAS, assinaturasSeed).filter(
       (a) => a.status === 'ativa'
     );
@@ -98,7 +98,7 @@ export const adminMock = {
         id: `lem-${pet.id}`,
         petId: pet.id,
         petNome: pet.nome,
-        tutorNome: tutorDemo.nome,
+        tutorNome: tutor.nome,
         diasTexto:
           info.status === 'sem_registro'
             ? 'Sem histórico de banho'

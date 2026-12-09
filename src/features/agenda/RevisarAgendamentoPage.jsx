@@ -4,15 +4,18 @@ import { parse } from 'date-fns';
 import { CabecalhoFoco } from '../../components/layout/CabecalhoFoco';
 import { Conteudo } from '../../components/layout/LayoutFoco.styles';
 import { ProgressoPassos } from '../../components/ui/ProgressoPassos';
+import { buscarPlanoPorId } from '../../config/planos';
 import { rotulosPorte, siglasPorte } from '../../config/portes';
 import { servicos } from '../../config/servicos';
 import { calcularPreco, calcularTotal } from '../../lib/calcularPreco';
-import { formatarDataHora } from '../../lib/formatarData';
+import { formatarDataHora, formatarDataHoraCurta } from '../../lib/formatarData';
 import { formatarMoeda } from '../../lib/formatarMoeda';
 import { usePet } from '../pets/usePet';
 import { useAgendamento } from './AgendamentoContext';
+import { useAgendamentoPorId } from './useAgendamentoPorId';
 import { useAssinatura } from './useAssinatura';
 import { useCriarAgendamento } from './useCriarAgendamento';
+import { useRemarcarAgendamento } from './useRemarcarAgendamento';
 import * as S from './RevisarAgendamentoPage.styles';
 
 export function RevisarAgendamentoPage() {
@@ -20,17 +23,27 @@ export function RevisarAgendamentoPage() {
   const { rascunho, limpar } = useAgendamento();
   const { data: pet, isError } = usePet(rascunho.petId);
   const { data: assinatura } = useAssinatura(rascunho.petId);
+  const {
+    data: agendamentoOriginal,
+    isLoading: carregandoOriginal,
+    isError: erroOriginal,
+  } = useAgendamentoPorId(rascunho.remarcarDeId);
   const criar = useCriarAgendamento();
+  const remarcar = useRemarcarAgendamento();
   const [usarPlano, setUsarPlano] = useState(true);
   const [concluido, setConcluido] = useState(false);
 
+  const remarcando = !!rascunho.remarcarDeId;
+  const mutacao = remarcando ? remarcar : criar;
+
   // Após confirmar, evita que limpar() acione os redirecionamentos abaixo antes de sair da página
-  if (concluido || criar.isSuccess) return null;
+  if (concluido || mutacao.isSuccess) return null;
 
   // Falta alguma escolha dos passos anteriores: volta ao passo que falta
   if (!rascunho.petId || isError) return <Navigate to="/agenda" replace />;
   if (rascunho.servicos.length === 0) return <Navigate to="/agenda/servicos" replace />;
   if (!rascunho.data || !rascunho.hora) return <Navigate to="/agenda/horario" replace />;
+  if (remarcando && erroOriginal) return <Navigate to="/agendamentos" replace />;
 
   // Junta "2026-12-08" e "11:30" em uma data só
   const inicio = parse(`${rascunho.data} ${rascunho.hora}`, 'yyyy-MM-dd HH:mm', new Date());
@@ -41,54 +54,107 @@ export function RevisarAgendamentoPage() {
 
   const total = pet ? calcularTotal(rascunho.servicos, pet.porte) : 0;
 
-  // O plano cobre 1 banho: só aparece se o pet tem saldo e o banho está nos serviços
-  const planoDisponivel =
-    !!assinatura && assinatura.banhosRestantes > 0 && rascunho.servicos.includes('banho');
-  const abatimento = pet ? calcularPreco('banho', pet.porte) : 0;
+  const planoConfig = assinatura ? buscarPlanoPorId(assinatura.planoId) : null;
+  const creditoBanhoOriginal = remarcando && agendamentoOriginal?.usouPlano ? 1 : 0;
+  const creditoHidratacaoOriginal =
+    remarcando && agendamentoOriginal?.usouHidratacaoPlano ? 1 : 0;
+
+  const banhosDisponiveis = (assinatura?.banhosRestantes ?? 0) + creditoBanhoOriginal;
+  const hidratacoesDisponiveis =
+    (assinatura?.hidratacoesRestantes ?? planoConfig?.hidratacoesPorMes ?? 0) +
+    creditoHidratacaoOriginal;
+
+  const cobreBanho = !!assinatura && banhosDisponiveis > 0 && rascunho.servicos.includes('banho');
+  const cobreHidratacao =
+    !!assinatura && hidratacoesDisponiveis > 0 && rascunho.servicos.includes('hidratacao');
+  const descontoTaxiRatio =
+    assinatura &&
+    (planoConfig?.descontoTaxiDog ?? 0) > 0 &&
+    rascunho.servicos.includes('taxi_dog')
+      ? planoConfig.descontoTaxiDog
+      : 0;
+
+  const planoDisponivel = cobreBanho || cobreHidratacao || descontoTaxiRatio > 0;
+
+  const abatimentoBanho = pet && cobreBanho ? calcularPreco('banho', pet.porte) : 0;
+  const abatimentoHidratacao =
+    pet && cobreHidratacao ? calcularPreco('hidratacao', pet.porte) : 0;
+  const abatimentoTaxi =
+    pet && descontoTaxiRatio > 0
+      ? Math.round(calcularPreco('taxi_dog', pet.porte) * descontoTaxiRatio * 100) / 100
+      : 0;
+
+  const abatimentoTotal = abatimentoBanho + abatimentoHidratacao + abatimentoTaxi;
   const aplicarPlano = planoDisponivel && usarPlano;
-  const valorAPagar = total - (aplicarPlano ? abatimento : 0);
+  const valorAPagar = Math.max(0, total - (aplicarPlano ? abatimentoTotal : 0));
+
+  const beneficiosAplicados = [
+    cobreBanho ? '1 banho' : null,
+    cobreHidratacao ? '1 hidratação bônus' : null,
+    descontoTaxiRatio > 0 ? '50% no Táxi Dog' : null,
+  ]
+    .filter(Boolean)
+    .join(' + ');
 
   function confirmar() {
-    criar.mutate(
-      {
-        petId: pet.id,
-        servicos: rascunho.servicos,
-        inicio: inicio.toISOString(),
-        total,
-        usouPlano: aplicarPlano,
-        valorAPagar,
-      },
-      {
-        onSuccess: (novo) => {
-          setConcluido(true);
-          limpar();
-          navigate(`/agenda/confirmado/${novo.id}`, { replace: true });
-        },
-      }
-    );
+    if (!pet || (remarcando && !agendamentoOriginal)) return;
+    const dados = {
+      petId: pet.id,
+      servicos: rascunho.servicos,
+      inicio: inicio.toISOString(),
+      total,
+      usouPlano: aplicarPlano && cobreBanho,
+      usouHidratacaoPlano: aplicarPlano && cobreHidratacao,
+      usouBeneficioPlano: aplicarPlano,
+      descontoPlano: aplicarPlano ? abatimentoTotal : 0,
+      valorAPagar,
+    };
+
+    const aoSucesso = (resultado) => {
+      setConcluido(true);
+      limpar();
+      navigate(`/agenda/confirmado/${resultado.id}`, { replace: true });
+    };
+
+    if (remarcando) {
+      remarcar.mutate({ idAnterior: rascunho.remarcarDeId, dados }, { onSuccess: aoSucesso });
+    } else {
+      criar.mutate(dados, { onSuccess: aoSucesso });
+    }
   }
 
   const mensagemErro =
-    criar.error?.message === 'Horário indisponível'
+    mutacao.error?.message === 'Horário indisponível'
       ? 'Esse horário acabou de ser ocupado. Volte e escolha outro.'
       : 'Não foi possível confirmar. Tente novamente.';
 
   return (
     <>
-      <CabecalhoFoco titulo="Agendar • Passo 4 de 4" voltarPara="/agenda/horario" fecharPara="/" />
+      <CabecalhoFoco
+        titulo={remarcando ? 'Remarcar • Passo 4 de 4' : 'Agendar • Passo 4 de 4'}
+        voltarPara="/agenda/horario"
+        fecharPara={remarcando ? '/agendamentos' : '/'}
+      />
 
       <Conteudo>
         <S.Coluna>
           <ProgressoPassos atual={4} />
 
+          {remarcando && agendamentoOriginal && (
+            <S.BannerRemarcar>
+              Substituindo o agendamento anterior de{' '}
+              <strong>{formatarDataHoraCurta(new Date(agendamentoOriginal.inicio))}</strong>.
+            </S.BannerRemarcar>
+          )}
+
           <div>
-            <S.Titulo>Revise e confirme</S.Titulo>
+            <S.Titulo>{remarcando ? 'Revise o novo horário' : 'Revise e confirme'}</S.Titulo>
             <S.Subtitulo>Confira todos os detalhes antes de finalizar.</S.Subtitulo>
           </div>
 
-          {!pet && <S.Aviso>Carregando...</S.Aviso>}
+          {(!pet || (remarcando && carregandoOriginal)) && <S.Aviso>Carregando...</S.Aviso>}
 
-          {pet && (
+          {pet && (!remarcando || agendamentoOriginal) && (
             <>
               <S.Cartao>
                 <S.PetLinha>
@@ -110,7 +176,7 @@ export function RevisarAgendamentoPage() {
                 </S.PetLinha>
 
                 <S.Linha>
-                  <S.Rotulo>Data e horário</S.Rotulo>
+                  <S.Rotulo>{remarcando ? 'Nova data e horário' : 'Data e horário'}</S.Rotulo>
                   <S.Valor>{formatarDataHora(inicio)}</S.Valor>
                 </S.Linha>
 
@@ -134,11 +200,9 @@ export function RevisarAgendamentoPage() {
                         </span>
                       </S.Medalha>
                       <div>
-                        <S.PlanoTitulo>Usar saldo do {assinatura.plano}</S.PlanoTitulo>
+                        <S.PlanoTitulo>Usar benefícios do {assinatura.plano}</S.PlanoTitulo>
                         <S.PlanoTexto>
-                          Você tem {assinatura.banhosRestantes}{' '}
-                          {assinatura.banhosRestantes === 1 ? 'banho restante' : 'banhos restantes'}{' '}
-                          neste mês (abate {formatarMoeda(abatimento)})
+                          Inclui {beneficiosAplicados} (abate {formatarMoeda(abatimentoTotal)})
                         </S.PlanoTexto>
                       </div>
                     </S.PlanoEsquerda>
@@ -156,10 +220,14 @@ export function RevisarAgendamentoPage() {
                 </S.TotalLinha>
               </S.Cartao>
 
-              {criar.isError && <S.Erro role="alert">{mensagemErro}</S.Erro>}
+              {mutacao.isError && <S.Erro role="alert">{mensagemErro}</S.Erro>}
 
-              <S.BotaoConfirmar type="button" disabled={criar.isPending} onClick={confirmar}>
-                {criar.isPending ? 'Confirmando...' : 'Confirmar agendamento'}
+              <S.BotaoConfirmar type="button" disabled={mutacao.isPending} onClick={confirmar}>
+                {mutacao.isPending
+                  ? 'Confirmando...'
+                  : remarcando
+                    ? 'Confirmar remarcação'
+                    : 'Confirmar agendamento'}
               </S.BotaoConfirmar>
             </>
           )}

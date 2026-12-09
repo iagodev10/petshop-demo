@@ -11,7 +11,7 @@ import { useAgendamentoPorId } from './useAgendamentoPorId';
 import * as S from './AgendamentoConfirmadoPage.styles';
 
 function textoPagamento(agendamento) {
-  if (agendamento.usouPlano) {
+  if (agendamento.usouPlano || agendamento.usouBeneficioPlano) {
     return agendamento.valorAPagar > 0
       ? `Plano + ${formatarMoeda(agendamento.valorAPagar)}`
       : 'Coberto pelo plano';
@@ -73,7 +73,9 @@ export function AgendamentoConfirmadoPage() {
         </S.Selo>
 
         <S.Textos>
-          <S.Titulo>Agendamento confirmado!</S.Titulo>
+          <S.Titulo>
+            {agendamento.remarcadoEm ? 'Agendamento remarcado!' : 'Agendamento confirmado!'}
+          </S.Titulo>
           <S.Descricao>
             Enviamos os detalhes para o seu WhatsApp. Esperamos {nomePet} com carinho.
           </S.Descricao>

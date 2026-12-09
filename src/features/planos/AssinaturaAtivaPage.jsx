@@ -59,8 +59,18 @@ export function AssinaturaAtivaPage() {
   const restantes = Math.min(totalBanhos, assinatura.banhosRestantes ?? 0);
   const usados = Math.max(0, totalBanhos - restantes);
   const percentual = totalBanhos > 0 ? Math.round((usados / totalBanhos) * 100) : 0;
+  const totalHidratacoes = assinatura.hidratacoesPorMes ?? planoConfig?.hidratacoesPorMes ?? 0;
+  const hidratacoesRestantes = Math.min(
+    totalHidratacoes,
+    assinatura.hidratacoesRestantes ?? totalHidratacoes
+  );
   const valorMensal = assinatura.valorMensal ?? planoConfig?.preco ?? 260;
-  const bonus = planoConfig?.bonus ?? 'Benefícios do clube ativos';
+  const bonus =
+    totalHidratacoes > 0
+      ? `${hidratacoesRestantes} de ${totalHidratacoes} ${
+          totalHidratacoes === 1 ? 'hidratação bônus restante' : 'hidratações bônus restantes'
+        }`
+      : (planoConfig?.bonus ?? 'Benefícios do clube ativos');
 
   function cancelarPlano() {
     cancelar.mutate(assinatura.id, {

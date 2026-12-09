@@ -11,7 +11,7 @@ import * as S from './EscolherPetPage.styles';
 export function EscolherPetPage() {
   const navigate = useNavigate();
   const { data: pets, isLoading, isError } = usePets();
-  const { rascunho, atualizar } = useAgendamento();
+  const { rascunho, atualizar, limpar } = useAgendamento();
 
   // Vindo de "Agendar banho" num card de pet, o endereço traz ?pet=ID
   const [searchParams, setSearchParams] = useSearchParams();
@@ -19,7 +19,9 @@ export function EscolherPetPage() {
 
   useEffect(() => {
     if (!petDoLink || !pets) return;
-    if (pets.some((p) => p.id === petDoLink)) atualizar({ petId: petDoLink });
+    if (pets.some((p) => p.id === petDoLink)) {
+      atualizar({ petId: petDoLink, remarcarDeId: null });
+    }
     // Tira o ?pet= do endereço para não repetir a seleção depois
     setSearchParams({}, { replace: true });
   }, [petDoLink, pets, atualizar, setSearchParams]);
@@ -34,6 +36,15 @@ export function EscolherPetPage() {
       <Conteudo>
         <S.Coluna>
           <ProgressoPassos atual={1} />
+
+          {rascunho.remarcarDeId && (
+            <S.BannerRemarcar>
+              <span>Você está remarcando um agendamento existente.</span>
+              <S.BotaoBanner type="button" onClick={limpar}>
+                Fazer novo agendamento
+              </S.BotaoBanner>
+            </S.BannerRemarcar>
+          )}
 
           <div>
             <S.Titulo>Qual pet vai tomar banho?</S.Titulo>

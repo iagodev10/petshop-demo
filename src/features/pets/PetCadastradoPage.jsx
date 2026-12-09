@@ -2,12 +2,15 @@ import { useParams } from 'react-router-dom';
 import { tutorDemo } from '../../config/demo';
 import { rotulosPorte } from '../../config/portes';
 import { usePet } from './usePet';
+import { useTutor } from './useTutor';
 import * as S from './PetCadastradoPage.styles';
 
 export function PetCadastradoPage() {
   // useParams lê o ":id" que está no endereço (/pets/pet-123/cadastrado)
   const { id } = useParams();
   const { data: pet, isLoading, isError } = usePet(id);
+  const { data: tutor } = useTutor();
+  const nomeTutor = tutor?.nome ?? tutorDemo.nome;
 
   if (isLoading) {
     return (
@@ -60,7 +63,7 @@ export function PetCadastradoPage() {
             <S.Detalhe>
               {pet.raca} • {rotulosPorte[pet.porte]}
             </S.Detalhe>
-            <S.Tutor>Tutora: {tutorDemo.nome}</S.Tutor>
+            <S.Tutor>Tutor(a): {nomeTutor}</S.Tutor>
           </S.Info>
         </S.Resumo>
 

@@ -3,13 +3,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { CabecalhoFoco } from '../../components/layout/CabecalhoFoco';
 import { Conteudo } from '../../components/layout/LayoutFoco.styles';
 import { loja } from '../../config/loja';
+import { buscarPlanoPorId } from '../../config/planos';
 import { formatarMoeda } from '../../lib/formatarMoeda';
 import { useAssinaturasAtivas } from '../planos/useAssinaturasAtivas';
 import { usePedido } from './PedidoContext';
 import { useProdutos } from './useProdutos';
 import * as S from './MeuPedidoPage.styles';
-
-const DESCONTO_CLUBE = 0.1;
 
 export function MeuPedidoPage() {
   const navigate = useNavigate();
@@ -37,8 +36,15 @@ export function MeuPedidoPage() {
     [itensDetalhados]
   );
 
-  const temDescontoClube = (assinaturas?.length ?? 0) > 0;
-  const desconto = temDescontoClube ? subtotal * DESCONTO_CLUBE : 0;
+  const maiorDescontoLoja = useMemo(() => {
+    return (assinaturas ?? []).reduce((maior, assinatura) => {
+      const plano = buscarPlanoPorId(assinatura.planoId);
+      return Math.max(maior, plano?.descontoLoja ?? 0);
+    }, 0);
+  }, [assinaturas]);
+
+  const temDescontoClube = maiorDescontoLoja > 0;
+  const desconto = temDescontoClube ? subtotal * maiorDescontoLoja : 0;
   const total = Math.max(0, subtotal - desconto);
 
   function enviarPedido() {

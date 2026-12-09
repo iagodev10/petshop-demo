@@ -1,7 +1,9 @@
-import { delay, lerLista, salvarLista } from './utils';
-import { petsSeed } from './dados/pets';
-import { lerAgendamentos } from './agendamentos.mock';
 import { tutorDemo } from '../../config/demo';
+import { cancelarAgendamentosDoPet, lerAgendamentos } from './agendamentos.mock';
+import { cancelarAssinaturasDoPet } from './assinaturas.mock';
+import { petsSeed } from './dados/pets';
+import { salvarTutor } from './tutor.mock';
+import { delay, lerLista, salvarLista } from './utils';
 
 const CHAVE = 'petshop:pets';
 
@@ -34,8 +36,10 @@ export const petsMock = {
     await delay();
     const lista = lerLista(CHAVE, petsSeed);
 
-    // Os dados do tutor (nome e telefone) chegam em "dados", mas o mock não os grava:
-    // no sistema real, o back-end atualiza o tutor logado.
+    if (dados.tutorNome || dados.tutorTelefone) {
+      salvarTutor({ nome: dados.tutorNome, telefone: dados.tutorTelefone });
+    }
+
     const novo = {
       id: `pet-${Date.now()}`,
       tutorId: tutorDemo.id,
@@ -51,5 +55,48 @@ export const petsMock = {
 
     salvarLista(CHAVE, [...lista, novo]);
     return comProximoAgendamento(novo);
+  },
+
+  async atualizar(id, dados) {
+    await delay();
+    const lista = lerLista(CHAVE, petsSeed);
+    const existente = lista.find((p) => p.id === id);
+    if (!existente) throw new Error('Pet não encontrado');
+
+    if (dados.tutorNome || dados.tutorTelefone) {
+      salvarTutor({ nome: dados.tutorNome, telefone: dados.tutorTelefone });
+    }
+
+    const atualizado = {
+      ...existente,
+      nome: dados.nome ?? existente.nome,
+      especie: dados.especie ?? existente.especie,
+      raca: dados.raca ?? existente.raca,
+      porte: dados.porte ?? existente.porte,
+      idade: dados.idade !== undefined ? dados.idade : existente.idade,
+      observacoes: dados.observacoes !== undefined ? dados.observacoes : existente.observacoes,
+      foto: dados.foto !== undefined ? dados.foto : existente.foto,
+    };
+
+    salvarLista(
+      CHAVE,
+      lista.map((p) => (p.id === id ? atualizado : p))
+    );
+    return comProximoAgendamento(atualizado);
+  },
+
+  async excluir(id) {
+    await delay();
+    const lista = lerLista(CHAVE, petsSeed);
+    const existe = lista.some((p) => p.id === id);
+    if (!existe) throw new Error('Pet não encontrado');
+
+    cancelarAgendamentosDoPet(id);
+    cancelarAssinaturasDoPet(id);
+    salvarLista(
+      CHAVE,
+      lista.filter((p) => p.id !== id)
+    );
+    return { id };
   },
 };

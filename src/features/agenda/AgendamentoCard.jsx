@@ -10,7 +10,7 @@ const rotulosStatus = {
 };
 
 function textoPagamento(agendamento) {
-  if (agendamento.usouPlano) {
+  if (agendamento.usouPlano || agendamento.usouBeneficioPlano) {
     return agendamento.valorAPagar > 0
       ? `Plano Mensal + ${formatarMoeda(agendamento.valorAPagar)}`
       : 'Plano Mensal';

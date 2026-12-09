@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CabecalhoFoco } from '../../components/layout/CabecalhoFoco';
 import { Conteudo } from '../../components/layout/LayoutFoco.styles';
-import { buscarPlanoPorId, planos } from '../../config/planos';
+import { buscarPlanoPorId, obterValoresPlano, planos } from '../../config/planos';
 import { rotulosPorte } from '../../config/portes';
 import { formatarMoeda } from '../../lib/formatarMoeda';
 import { usePets } from '../pets/usePets';
@@ -31,6 +31,9 @@ export function AssinarPlanoPage() {
   const petId = pets?.some((p) => p.id === petIdEscolhido)
     ? petIdEscolhido
     : (pets?.[0]?.id ?? null);
+
+  const petSelecionado = pets?.find((p) => p.id === petId) ?? null;
+  const valores = obterValoresPlano(plano, petSelecionado?.porte ?? 'medio');
 
   const assinaturaAtualDoPet = petId
     ? assinaturas?.find((a) => a.petId === petId && a.status === 'ativa')
@@ -113,16 +116,20 @@ export function AssinarPlanoPage() {
             <S.TopoSecao>
               <S.TituloSecao>2. Plano selecionado</S.TituloSecao>
               <S.SeloEconomia>
-                Economize {formatarMoeda(plano.economia, { centavos: false })}/mês
+                Economize {formatarMoeda(valores.economia, { centavos: false })}/mês
               </S.SeloEconomia>
             </S.TopoSecao>
 
             <S.ResumoPlano>
               <div>
                 <S.PlanoNome>{plano.nomeCurto}</S.PlanoNome>
-                <S.PlanoSub>{plano.resumoCurto}</S.PlanoSub>
+                <S.PlanoSub>
+                  {petSelecionado
+                    ? `${rotulosPorte[petSelecionado.porte]} • ${plano.resumoCurto}`
+                    : plano.resumoCurto}
+                </S.PlanoSub>
               </div>
-              <S.PlanoValor>{formatarMoeda(plano.preco)}</S.PlanoValor>
+              <S.PlanoValor>{formatarMoeda(valores.preco)}</S.PlanoValor>
             </S.ResumoPlano>
           </S.CartaoSecao>
 
@@ -160,7 +167,7 @@ export function AssinarPlanoPage() {
           >
             {assinar.isPending
               ? 'Confirmando assinatura...'
-              : `Confirmar assinatura • ${formatarMoeda(plano.preco)}/mês`}
+              : `Confirmar assinatura • ${formatarMoeda(valores.preco)}/mês`}
           </S.BotaoConfirmar>
         </S.Coluna>
       </Conteudo>

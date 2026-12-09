@@ -21,6 +21,27 @@ export const Subtitulo = styled.p`
   color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
 `;
 
+export const BannerRemarcar = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.espacos.sm};
+  padding: ${({ theme }) => theme.espacos.sm} ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.lg};
+  background: ${({ theme }) => theme.cores.avisoContainer};
+  color: ${({ theme }) => theme.cores.sobreAvisoContainer};
+  ${({ theme }) => theme.tipografia.bodySm}
+`;
+
+export const BotaoBanner = styled.button`
+  ${({ theme }) => theme.tipografia.labelMd}
+  padding: 6px ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.pilula};
+  background: ${({ theme }) => theme.cores.superficieMaisBaixa};
+  color: ${({ theme }) => theme.cores.sobreFundo};
+`;
+
 export const Lista = styled.div`
   display: grid;
   grid-template-columns: 1fr;

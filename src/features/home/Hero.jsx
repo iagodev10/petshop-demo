@@ -1,11 +1,81 @@
+import { useMemo } from 'react';
 import { loja } from '../../config/loja';
+import { calcularLembretePet } from '../../lib/proximoBanho';
+import { useAgendamento } from '../agenda/AgendamentoContext';
+import { usePets } from '../pets/usePets';
 import * as S from './Hero.styles';
-// import hero from '../../../public/image/hero.jpg';
 
-// Foto do hero: fica em public/imagens/hero.jpg
 const IMAGEM_HERO = '/image/hero.jpg';
 
+const prioridadeStatus = {
+  atrasado: 0,
+  ideal: 1,
+  sem_registro: 2,
+  agendado: 3,
+  em_dia: 4,
+};
+
+function resumoEtiquetaLembrete(pets) {
+  if (!pets) {
+    return { texto: 'Carregando lembretes...', destino: '/lembretes', icone: 'notifications' };
+  }
+
+  if (pets.length === 0) {
+    return { texto: 'Cadastre seu primeiro pet', destino: '/pets/novo', icone: 'pets' };
+  }
+
+  const ordenados = pets
+    .map((pet) => ({ pet, info: calcularLembretePet(pet) }))
+    .sort((a, b) => {
+      const difPrioridade = prioridadeStatus[a.info.status] - prioridadeStatus[b.info.status];
+      if (difPrioridade !== 0) return difPrioridade;
+      if (a.info.status === 'agendado') return (a.info.dias ?? 0) - (b.info.dias ?? 0);
+      return (b.info.dias ?? 0) - (a.info.dias ?? 0);
+    });
+
+  const principal = ordenados[0];
+  const { pet, info } = principal;
+
+  if (info.status === 'atrasado' || info.status === 'ideal') {
+    const unidade = info.dias === 1 ? 'dia' : 'dias';
+    return {
+      texto: `${pet.nome}: ${info.dias} ${unidade} sem banho`,
+      destino: '/lembretes',
+      icone: 'notifications',
+    };
+  }
+
+  if (info.status === 'sem_registro') {
+    return {
+      texto: `${pet.nome}: sem registro de banho`,
+      destino: '/lembretes',
+      icone: 'notifications',
+    };
+  }
+
+  if (info.status === 'agendado') {
+    let quando = `em ${info.dias} dias`;
+    if (info.dias === 0) quando = 'hoje';
+    else if (info.dias === 1) quando = 'amanhã';
+    return {
+      texto: `${pet.nome}: banho ${quando}`,
+      destino: '/agendamentos',
+      icone: 'event_available',
+    };
+  }
+
+  return {
+    texto: 'Todos os pets em dia',
+    destino: '/lembretes',
+    icone: 'verified',
+  };
+}
+
 export function Hero() {
+  const { data: pets } = usePets();
+  const { limpar } = useAgendamento();
+  const etiqueta = useMemo(() => resumoEtiquetaLembrete(pets), [pets]);
+
   return (
     <S.Secao>
       <S.Foto
@@ -27,12 +97,11 @@ export function Hero() {
             {loja.localizacao}
           </S.EtiquetaLocal>
 
-          {/* Texto fixo por enquanto: virá da tela de lembretes */}
-          <S.EtiquetaLembrete to="/lembretes">
+          <S.EtiquetaLembrete to={etiqueta.destino}>
             <span className="material-symbols-outlined" aria-hidden="true">
-              notifications
+              {etiqueta.icone}
             </span>
-            Thor: 25 dias sem banho
+            {etiqueta.texto}
           </S.EtiquetaLembrete>
         </S.Etiquetas>
 
@@ -49,7 +118,7 @@ export function Hero() {
         </S.Textos>
 
         <S.Botoes>
-          <S.BotaoPrincipal to="/agenda">
+          <S.BotaoPrincipal to="/agenda" onClick={limpar}>
             <span>Agendar banho</span>
             <S.CirculoSeta>
               <span className="material-symbols-outlined" aria-hidden="true">

@@ -6,10 +6,12 @@ import { CabecalhoFoco } from '../../components/layout/CabecalhoFoco';
 import { Conteudo } from '../../components/layout/LayoutFoco.styles';
 import { ProgressoPassos } from '../../components/ui/ProgressoPassos';
 import { servicos } from '../../config/servicos';
+import { formatarDataHoraCurta } from '../../lib/formatarData';
 import { diaTemVaga, horariosDoDia, indexarOcupados } from '../../lib/horarios';
 import { usePet } from '../pets/usePet';
 import { useAgendamento } from './AgendamentoContext';
 import { Calendario } from './Calendario';
+import { useAgendamentoPorId } from './useAgendamentoPorId';
 import { useHorariosOcupados } from './useHorariosOcupados';
 import * as S from './EscolherHorarioPage.styles';
 
@@ -17,7 +19,14 @@ export function EscolherHorarioPage() {
   const navigate = useNavigate();
   const { rascunho, atualizar } = useAgendamento();
   const { data: pet, isError } = usePet(rascunho.petId);
-  const { data: ocupados, isLoading, isError: erroAgenda } = useHorariosOcupados();
+  const { data: agendamentoOriginal, isError: erroOriginal } = useAgendamentoPorId(
+    rascunho.remarcarDeId
+  );
+  const {
+    data: ocupados,
+    isLoading,
+    isError: erroAgenda,
+  } = useHorariosOcupados(rascunho.remarcarDeId);
 
   // No rascunho a data fica como texto ('2026-12-08'); aqui vira Date
   const dataSalva = rascunho.data ? parseISO(rascunho.data) : null;
@@ -27,6 +36,7 @@ export function EscolherHorarioPage() {
   // Sem pet ou sem serviços escolhidos, volta ao passo que falta
   if (!rascunho.petId || isError) return <Navigate to="/agenda" replace />;
   if (rascunho.servicos.length === 0) return <Navigate to="/agenda/servicos" replace />;
+  if (rascunho.remarcarDeId && erroOriginal) return <Navigate to="/agendamentos" replace />;
 
   // Só vale como escolhido se o dia ainda tiver vaga (a data salva pode ter ficado velha)
   const dia = dataSalva && indice && diaTemVaga(dataSalva, indice) ? dataSalva : null;
@@ -38,6 +48,8 @@ export function EscolherHorarioPage() {
     .filter(Boolean)
     .join(' + ');
 
+  const remarcando = !!rascunho.remarcarDeId;
+
   function escolherDia(novoDia) {
     if (dia && isSameDay(novoDia, dia)) return;
     // Trocar de dia limpa o horário, porque ele pode não existir no outro dia
@@ -46,14 +58,25 @@ export function EscolherHorarioPage() {
 
   return (
     <>
-      <CabecalhoFoco titulo="Agendar • Passo 3 de 4" voltarPara="/agenda/servicos" fecharPara="/" />
+      <CabecalhoFoco
+        titulo={remarcando ? 'Remarcar • Passo 3 de 4' : 'Agendar • Passo 3 de 4'}
+        voltarPara={remarcando ? '/agendamentos' : '/agenda/servicos'}
+        fecharPara={remarcando ? '/agendamentos' : '/'}
+      />
 
       <Conteudo>
         <S.Coluna>
           <ProgressoPassos atual={3} />
 
+          {remarcando && agendamentoOriginal && (
+            <S.BannerRemarcar>
+              Remarcando o horário atual de{' '}
+              <strong>{formatarDataHoraCurta(new Date(agendamentoOriginal.inicio))}</strong>.
+            </S.BannerRemarcar>
+          )}
+
           <div>
-            <S.Titulo>Escolha data e horário</S.Titulo>
+            <S.Titulo>{remarcando ? 'Escolha a nova data e horário' : 'Escolha data e horário'}</S.Titulo>
             <S.Subtitulo>
               Horários disponíveis para {pet ? pet.nome : '...'} • {nomesServicos}.
             </S.Subtitulo>

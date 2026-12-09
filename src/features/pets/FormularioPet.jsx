@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { tutorDemo } from '../../config/demo';
@@ -6,6 +7,7 @@ import { Entrada, AreaTexto } from '../../components/ui/Campo.styles';
 import { SeletorPilulas } from '../../components/ui/SeletorPilulas';
 import { UploadFoto } from './UploadFoto';
 import { petSchema } from './petSchema';
+import { useTutor } from './useTutor';
 import * as S from './FormularioPet.styles';
 
 const opcoesEspecie = [
@@ -19,7 +21,7 @@ const opcoesPorte = [
   { valor: 'grande', rotulo: 'Grande' },
 ];
 
-// Serve para cadastrar E (depois) editar: valoresIniciais preenche os campos
+// Serve para cadastrar E editar: valoresIniciais preenche os campos
 export function FormularioPet({
   valoresIniciais,
   onSalvar,
@@ -27,12 +29,13 @@ export function FormularioPet({
   erroEnvio = '',
   textoBotao = 'Salvar pet',
 }) {
+  const { data: tutor } = useTutor();
   const {
     register,
     handleSubmit,
     watch,
     setValue,
-    formState: { errors },
+    formState: { errors, dirtyFields },
   } = useForm({
     resolver: zodResolver(petSchema),
     defaultValues: {
@@ -43,11 +46,17 @@ export function FormularioPet({
       idade: '',
       observacoes: '',
       foto: '',
-      tutorNome: tutorDemo.nome,
-      tutorTelefone: tutorDemo.telefone,
+      tutorNome: tutor?.nome ?? tutorDemo.nome,
+      tutorTelefone: tutor?.telefone ?? tutorDemo.telefone,
       ...valoresIniciais,
     },
   });
+
+  useEffect(() => {
+    if (!tutor || valoresIniciais) return;
+    if (!dirtyFields.tutorNome) setValue('tutorNome', tutor.nome);
+    if (!dirtyFields.tutorTelefone) setValue('tutorTelefone', tutor.telefone);
+  }, [tutor, valoresIniciais, dirtyFields.tutorNome, dirtyFields.tutorTelefone, setValue]);
 
   // watch = "me avise quando este campo mudar", para pintar a pílula escolhida
   const especie = watch('especie');

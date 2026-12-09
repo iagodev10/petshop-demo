@@ -1,12 +1,21 @@
-import { planos } from '../../config/planos';
+import { useState } from 'react';
+import { obterValoresPlano, planos } from '../../config/planos';
+import { rotulosPorte } from '../../config/portes';
 import { formatarMoeda } from '../../lib/formatarMoeda';
 import { usePets } from '../pets/usePets';
 import { useAssinaturasAtivas } from './useAssinaturasAtivas';
 import * as S from './PlanosPage.styles';
 
+const opcoesPorte = [
+  { id: 'pequeno', label: 'Pequeno' },
+  { id: 'medio', label: 'Médio' },
+  { id: 'grande', label: 'Grande' },
+];
+
 export function PlanosPage() {
   const { data: assinaturas } = useAssinaturasAtivas();
   const { data: pets } = usePets();
+  const [porte, setPorte] = useState('medio');
 
   const assinaturaAtiva = assinaturas?.[0] ?? null;
   const petDaAssinatura = assinaturaAtiva
@@ -23,57 +32,78 @@ export function PlanosPage() {
         <S.Etiqueta>Clube petshop</S.Etiqueta>
         <S.Titulo>Planos mensais de banho</S.Titulo>
         <S.Subtitulo>
-          Mantenha seu pet sempre limpo e economize até 25% em relação ao banho avulso.
+          Valores ajustados pelo porte do pet, com até 26% de economia em relação ao banho avulso.
         </S.Subtitulo>
       </S.Cabecalho>
 
-      <S.GradePlanos>
-        {planos.map((plano) => (
-          <S.CartaoPlano key={plano.id} $destaque={plano.destaque}>
-            <S.CorpoPlano>
-              <S.TopoPlano>
-                {plano.selo ? (
-                  <S.SeloEscolha>{plano.selo}</S.SeloEscolha>
-                ) : (
-                  <S.NomePlano>{plano.nome}</S.NomePlano>
-                )}
-                <S.SeloEconomia $destaque={plano.destaque}>
-                  Você economiza {formatarMoeda(plano.economia, { centavos: false })}
-                </S.SeloEconomia>
-              </S.TopoPlano>
-
-              {plano.selo && <S.NomePlano $destaque={plano.destaque}>{plano.nome}</S.NomePlano>}
-
-              <div>
-                <S.PrecoAvulso $destaque={plano.destaque}>
-                  Avulso: {formatarMoeda(plano.precoAvulso, { centavos: false })}/mês
-                </S.PrecoAvulso>
-                <S.PrecoPrincipal $destaque={plano.destaque}>
-                  {formatarMoeda(plano.preco, { centavos: false })}
-                  <S.UnidadeMes $destaque={plano.destaque}>/mês</S.UnidadeMes>
-                </S.PrecoPrincipal>
-              </div>
-
-              <S.Beneficios>
-                {plano.beneficios.map((item) => (
-                  <S.Beneficio key={item} $destaque={plano.destaque}>
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      check_circle
-                    </span>
-                    <span>{item}</span>
-                  </S.Beneficio>
-                ))}
-              </S.Beneficios>
-            </S.CorpoPlano>
-
-            <S.BotaoAssinar
-              to={`/planos/assinar?plano=${plano.id}`}
-              $destaque={plano.destaque}
+      <S.BlocoPorte>
+        <S.RotuloPorte>Simular por porte:</S.RotuloPorte>
+        <S.AbasPorte role="group" aria-label="Selecionar porte para ver preços">
+          {opcoesPorte.map((opcao) => (
+            <S.BotaoPorte
+              key={opcao.id}
+              type="button"
+              aria-pressed={porte === opcao.id}
+              $ativo={porte === opcao.id}
+              onClick={() => setPorte(opcao.id)}
             >
-              {plano.textoBotao}
-            </S.BotaoAssinar>
-          </S.CartaoPlano>
-        ))}
+              {opcao.label}
+            </S.BotaoPorte>
+          ))}
+        </S.AbasPorte>
+      </S.BlocoPorte>
+
+      <S.GradePlanos>
+        {planos.map((plano) => {
+          const valores = obterValoresPlano(plano, porte);
+          return (
+            <S.CartaoPlano key={plano.id} $destaque={plano.destaque}>
+              <S.CorpoPlano>
+                <S.TopoPlano>
+                  {plano.selo ? (
+                    <S.SeloEscolha>{plano.selo}</S.SeloEscolha>
+                  ) : (
+                    <S.NomePlano>{plano.nome}</S.NomePlano>
+                  )}
+                  <S.SeloEconomia $destaque={plano.destaque}>
+                    Você economiza {formatarMoeda(valores.economia, { centavos: false })}
+                  </S.SeloEconomia>
+                </S.TopoPlano>
+
+                {plano.selo && <S.NomePlano $destaque={plano.destaque}>{plano.nome}</S.NomePlano>}
+
+                <div>
+                  <S.PrecoAvulso $destaque={plano.destaque}>
+                    Avulso ({rotulosPorte[porte]}):{' '}
+                    {formatarMoeda(valores.precoAvulso, { centavos: false })}/mês
+                  </S.PrecoAvulso>
+                  <S.PrecoPrincipal $destaque={plano.destaque}>
+                    {formatarMoeda(valores.preco, { centavos: false })}
+                    <S.UnidadeMes $destaque={plano.destaque}>/mês</S.UnidadeMes>
+                  </S.PrecoPrincipal>
+                </div>
+
+                <S.Beneficios>
+                  {plano.beneficios.map((item) => (
+                    <S.Beneficio key={item} $destaque={plano.destaque}>
+                      <span className="material-symbols-outlined" aria-hidden="true">
+                        check_circle
+                      </span>
+                      <span>{item}</span>
+                    </S.Beneficio>
+                  ))}
+                </S.Beneficios>
+              </S.CorpoPlano>
+
+              <S.BotaoAssinar
+                to={`/planos/assinar?plano=${plano.id}`}
+                $destaque={plano.destaque}
+              >
+                {plano.textoBotao}
+              </S.BotaoAssinar>
+            </S.CartaoPlano>
+          );
+        })}
       </S.GradePlanos>
 
       <S.SecaoFaq>

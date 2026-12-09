@@ -151,6 +151,14 @@ export const ModalTexto = styled.p`
   color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
 `;
 
+export const ModalAviso = styled.p`
+  ${({ theme }) => theme.tipografia.bodySm}
+  padding: ${({ theme }) => theme.espacos.sm} ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.md};
+  background: ${({ theme }) => theme.cores.avisoContainer};
+  color: ${({ theme }) => theme.cores.sobreAvisoContainer};
+`;
+
 export const ModalErro = styled.p`
   ${({ theme }) => theme.tipografia.bodySm}
   color: ${({ theme }) => theme.cores.erro};

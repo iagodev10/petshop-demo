@@ -6,12 +6,14 @@ import { formatarDataHoraCurta } from '../../lib/formatarData';
 import { calcularLembretePet } from '../../lib/proximoBanho';
 import { useAssinatura } from '../agenda/useAssinatura';
 import { usePet } from '../pets/usePet';
+import { useTutor } from '../pets/useTutor';
 import * as S from './PreviaMensagemPage.styles';
 
 export function PreviaMensagemPage() {
   const { petId } = useParams();
   const { data: pet, isLoading, isError } = usePet(petId);
   const { data: assinatura } = useAssinatura(petId);
+  const { data: tutor } = useTutor();
 
   if (isLoading) {
     return (
@@ -37,7 +39,7 @@ export function PreviaMensagemPage() {
   }
 
   const info = calcularLembretePet(pet);
-  const primeiroNome = tutorDemo.nome.split(' ')[0];
+  const primeiroNome = (tutor?.nome ?? tutorDemo.nome).split(' ')[0];
   const bairro = loja.localizacao.split('•')[0].trim();
   const temPlano = !!assinatura && assinatura.banhosRestantes > 0;
 

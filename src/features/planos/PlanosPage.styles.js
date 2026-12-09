@@ -35,6 +35,38 @@ export const Subtitulo = styled.p`
   color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
 `;
 
+export const BlocoPorte = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.espacos.sm};
+`;
+
+export const RotuloPorte = styled.span`
+  ${({ theme }) => theme.tipografia.labelMd}
+  color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
+`;
+
+export const AbasPorte = styled.div`
+  display: inline-flex;
+  padding: 4px;
+  border-radius: ${({ theme }) => theme.raios.pilula};
+  background: ${({ theme }) => theme.cores.superficieBaixa};
+  border: 1px solid
+    color-mix(in srgb, ${({ theme }) => theme.cores.contornoSuave} 40%, transparent);
+`;
+
+export const BotaoPorte = styled.button`
+  ${({ theme }) => theme.tipografia.labelMd}
+  padding: 8px ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.pilula};
+  background: ${({ theme, $ativo }) => ($ativo ? theme.cores.primaria : 'transparent')};
+  color: ${({ theme, $ativo }) =>
+    $ativo ? theme.cores.sobrePrimaria : theme.cores.sobreSuperficieVariante};
+  transition: background ${({ theme }) => theme.movimento.estado},
+    color ${({ theme }) => theme.movimento.estado};
+`;
+
 /* ---------- Grade dos 3 planos ---------- */
 
 export const GradePlanos = styled.section`

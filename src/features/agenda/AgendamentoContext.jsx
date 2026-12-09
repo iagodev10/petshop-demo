@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 const CHAVE = 'petshop:agendamento-em-andamento';
 
 // O "rascunho" do agendamento que a pessoa está montando
-const vazio = { petId: null, servicos: [], data: null, hora: null };
+const vazio = { petId: null, servicos: [], data: null, hora: null, remarcarDeId: null };
 
 const Contexto = createContext(null);
 
