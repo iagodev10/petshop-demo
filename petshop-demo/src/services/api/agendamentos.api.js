@@ -8,4 +8,15 @@ export const agendamentosApi = {
     if (!resposta.ok) throw new Error('Erro ao buscar horários');
     return resposta.json();
   },
+
+  async criar(dados) {
+    const resposta = await fetch(`${BASE_URL}/agendamentos`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dados),
+    });
+    if (resposta.status === 409) throw new Error('Horário indisponível');
+    if (!resposta.ok) throw new Error('Erro ao criar agendamento');
+    return resposta.json();
+  },
 };

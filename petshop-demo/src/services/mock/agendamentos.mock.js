@@ -1,5 +1,8 @@
-import { delay, lerLista } from './utils';
+import { delay, lerLista, salvarLista } from './utils';
 import { agendamentosSeed } from './dados/agendamentos';
+import { consumirBanho } from './assinaturas.mock';
+import { agenda } from '../../config/agenda';
+import { tutorDemo } from '../../config/demo';
 
 const CHAVE = 'petshop:agendamentos';
 
@@ -14,5 +17,29 @@ export const agendamentosMock = {
     return lerAgendamentos()
       .filter((a) => a.status !== 'cancelado')
       .map((a) => a.inicio);
+  },
+
+  // dados: { petId, servicos, inicio, total, usouPlano, valorAPagar }
+  async criar(dados) {
+    await delay();
+    const lista = lerAgendamentos();
+
+    // Confere de novo se o horário continua livre (outra pessoa pode ter pego antes)
+    const alvo = new Date(dados.inicio).getTime();
+    const ocupados = lista.filter(
+      (a) => a.status !== 'cancelado' && new Date(a.inicio).getTime() === alvo
+    ).length;
+    if (ocupados >= agenda.vagasPorHorario) throw new Error('Horário indisponível');
+
+    const novo = {
+      id: `ag-${Date.now()}`,
+      tutorId: tutorDemo.id,
+      status: 'confirmado',
+      ...dados,
+    };
+
+    salvarLista(CHAVE, [...lista, novo]);
+    if (dados.usouPlano) consumirBanho(dados.petId);
+    return novo;
   },
 };
