@@ -19,6 +19,15 @@ export const agendamentosMock = {
       .map((a) => a.inicio);
   },
 
+  async buscar(id) {
+    await delay();
+    const agendamento = lerAgendamentos().find(
+      (a) => a.id === id && a.tutorId === tutorDemo.id
+    );
+    if (!agendamento) throw new Error('Agendamento não encontrado');
+    return agendamento;
+  },
+
   // dados: { petId, servicos, inicio, total, usouPlano, valorAPagar }
   async criar(dados) {
     await delay();

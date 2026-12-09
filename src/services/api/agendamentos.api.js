@@ -9,6 +9,12 @@ export const agendamentosApi = {
     return resposta.json();
   },
 
+  async buscar(id) {
+    const resposta = await fetch(`${BASE_URL}/agendamentos/${id}`);
+    if (!resposta.ok) throw new Error('Agendamento não encontrado');
+    return resposta.json();
+  },
+
   async criar(dados) {
     const resposta = await fetch(`${BASE_URL}/agendamentos`, {
       method: 'POST',
