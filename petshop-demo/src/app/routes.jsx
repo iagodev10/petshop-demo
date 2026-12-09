@@ -2,7 +2,9 @@ import { Routes, Route } from 'react-router-dom';
 import { Layout } from '../components/layout/Layout';
 import { loja } from '../config/loja';
 import { HomePage } from '../features/home/HomePage';
-import { TestePets } from '../features/pets/TestePets';
+import { MeusPetsPage } from '../features/pets/MeusPetsPage';
+
+
 // Páginas provisórias: serão substituídas nos próximos passos
 const Provisoria = ({ titulo }) => (
   <div>
@@ -17,7 +19,7 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route index element={<HomePage/>} />
         <Route path="agenda" element={<Provisoria titulo="Agenda" />} />
-        <Route path="pets" element={<TestePets />} />
+        <Route path="pets" element={<MeusPetsPage />} />
         <Route path="planos" element={<Provisoria titulo="Planos mensais" />} />
         <Route path="catalogo" element={<Provisoria titulo="Catálogo" />} />
         <Route path="galeria" element={<Provisoria titulo="Galeria" />} />
