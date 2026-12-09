@@ -5,9 +5,11 @@ import { agendamentosApi } from './api/agendamentos.api';
 import { assinaturasMock } from './mock/assinaturas.mock';
 import { assinaturasApi } from './api/assinaturas.api';
 
-// VITE_USE_MOCK=true  -> dados de mentira (demo)
-// VITE_USE_MOCK=false -> API real (quando o back-end existir)
-const usarMock = import.meta.env.VITE_USE_MOCK === 'true';
+// VITE_USE_MOCK=true (ou sem VITE_API_URL) -> dados locais (demo)
+// VITE_USE_MOCK=false com VITE_API_URL     -> API real
+const usarMock =
+  import.meta.env.VITE_USE_MOCK === 'true' ||
+  (import.meta.env.VITE_USE_MOCK !== 'false' && !import.meta.env.VITE_API_URL);
 
 export const petsService = usarMock ? petsMock : petsApi;
 export const agendamentosService = usarMock ? agendamentosMock : agendamentosApi;
