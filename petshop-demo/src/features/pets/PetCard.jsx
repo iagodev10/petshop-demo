@@ -9,13 +9,21 @@ export function PetCard({ pet }) {
   return (
     <S.Cartao>
       <S.Topo>
-        <S.Foto
-          src={pet.foto}
-          alt={pet.nome}
-          onError={(e) => {
-            e.currentTarget.style.display = 'none';
-          }}
-        />
+        {pet.foto ? (
+          <S.Foto
+            src={pet.foto}
+            alt={pet.nome}
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+          />
+        ) : (
+          <S.FotoVazia>
+            <span className="material-symbols-outlined" aria-hidden="true">
+              pets
+            </span>
+          </S.FotoVazia>
+        )}
         <S.Info>
           <S.NomeLinha>
             <S.Nome>{pet.nome}</S.Nome>

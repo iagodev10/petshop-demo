@@ -4,6 +4,8 @@ import { LayoutFoco } from '../components/layout/LayoutFoco';
 import { HomePage } from '../features/home/HomePage';
 import { MeusPetsPage } from '../features/pets/MeusPetsPage';
 import { CadastroPetPage } from '../features/pets/CadastroPetPage';
+import { PetCadastradoPage } from '../features/pets/PetCadastradoPage';
+
 
 // Páginas provisórias: serão substituídas nas próximas telas
 const Provisoria = ({ titulo }) => (
@@ -30,6 +32,7 @@ export function AppRoutes() {
       {/* Layout de foco: formulários e fluxos, sem menu nem rodapé */}
       <Route element={<LayoutFoco />}>
         <Route path="pets/novo" element={<CadastroPetPage />} />
+        <Route path="pets/:id/cadastrado" element={<PetCadastradoPage />} />
       </Route>
     </Routes>
   );

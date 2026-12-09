@@ -130,3 +130,19 @@ export const BotaoSecundario = styled(Link)`
     background: ${({ theme }) => theme.cores.superficieMedia};
   }
 `;
+
+export const FotoVazia = styled.div`
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: ${({ theme }) => theme.raios.xxl};
+  background: ${({ theme }) => theme.cores.superficieMedia};
+  color: ${({ theme }) => theme.cores.primaria};
+
+  .material-symbols-outlined {
+    font-size: 32px;
+  }
+`;
