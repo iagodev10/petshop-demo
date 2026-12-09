@@ -7,7 +7,7 @@ import { CadastroPetPage } from '../features/pets/CadastroPetPage';
 import { PetCadastradoPage } from '../features/pets/PetCadastradoPage';
 import { EscolherPetPage } from '../features/agenda/EscolherPetPage';
 import { EscolherServicosPage } from '../features/agenda/EscolherServicosPage';
-
+import { TesteAgenda } from '../features/agenda/TesteAgenda';
 
 
 // Páginas provisórias: serão substituídas nas próximas telas
@@ -35,7 +35,7 @@ export function AppRoutes() {
       <Route element={<LayoutFoco />}>
         <Route path="agenda" element={<EscolherPetPage />} />
         <Route path="agenda/servicos" element={<EscolherServicosPage />} />
-        <Route path="agenda/horario" element={<Provisoria titulo="Passo 3: data e hora" />} />
+        <Route path="agenda/horario" element={<TesteAgenda />} />
         <Route path="pets/novo" element={<CadastroPetPage />} />
         <Route path="pets/:id/cadastrado" element={<PetCadastradoPage />} />
       </Route>

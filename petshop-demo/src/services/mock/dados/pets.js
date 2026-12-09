@@ -1,8 +1,8 @@
-import { diasAtras, diasDepois } from '../utils';
+import { diasAtras } from '../utils';
 
 // Dados MOCK dos pets (lista inicial da demo).
-// ultimoBanho e proximoAgendamento estão no pet SÓ POR ENQUANTO.
-// Quando existir a tela de agenda, eles passam a ser calculados a partir dos agendamentos.
+// ultimoBanho vem do histórico anterior ao sistema. O próximo agendamento NÃO fica aqui:
+// é calculado a partir dos agendamentos (veja pets.mock.js).
 export const petsSeed = [
   {
     id: 'pet-1',
@@ -15,7 +15,6 @@ export const petsSeed = [
     observacoes: '',
     foto: '/image/galeria/thor.jpg',
     ultimoBanho: diasAtras(25),
-    proximoAgendamento: null,
   },
   {
     id: 'pet-2',
@@ -28,7 +27,6 @@ export const petsSeed = [
     observacoes: '',
     foto: '/image/galeria/mel.jpg',
     ultimoBanho: diasAtras(10),
-    proximoAgendamento: diasDepois(3, 14),
   },
   {
     id: 'pet-3',
@@ -41,6 +39,5 @@ export const petsSeed = [
     observacoes: '',
     foto: '/image/galeria/luna.jpg',
     ultimoBanho: null,
-    proximoAgendamento: null,
   },
 ];

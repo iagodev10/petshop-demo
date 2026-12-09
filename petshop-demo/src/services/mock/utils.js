@@ -21,9 +21,9 @@ export function diasAtras(dias) {
   return data.toISOString();
 }
 
-export function diasDepois(dias, hora = 14) {
+export function diasDepois(dias, hora = 14, minuto = 0) {
   const data = new Date();
   data.setDate(data.getDate() + dias);
-  data.setHours(hora, 0, 0, 0);
+  data.setHours(hora, minuto, 0, 0);
   return data.toISOString();
 }
