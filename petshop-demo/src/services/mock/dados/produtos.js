@@ -6,7 +6,7 @@ export const produtos = [
       nome: 'Ração Natural',
       categoria: 'racao',
       preco: 149.9,
-      imagem: '/imagens/produtos/racao-natural.jpg',
+      imagem: '/image/produtos/racao-natural.jpg',
       alt: 'Ração Natural',
     },
     {
@@ -14,7 +14,7 @@ export const produtos = [
       nome: 'Shampoo Aveia',
       categoria: 'higiene',
       preco: 64,
-      imagem: '/imagens/produtos/shampoo-aveia.jpg',
+      imagem: '/image/produtos/shampoo-aveia.jpg',
       alt: 'Shampoo Aveia',
     },
   ];
