@@ -21,6 +21,9 @@ import { DetalheProdutoPage } from '../features/catalogo/DetalheProdutoPage';
 import { MeuPedidoPage } from '../features/catalogo/MeuPedidoPage';
 import { PedidoEnviadoPage } from '../features/catalogo/PedidoEnviadoPage';
 import { GaleriaPage } from '../features/galeria/GaleriaPage';
+import { LayoutAdmin } from '../features/admin/LayoutAdmin';
+import { PainelDonoPage } from '../features/admin/PainelDonoPage';
+import { AgendaDiaPage } from '../features/admin/AgendaDiaPage';
 
 // Páginas provisórias: serão substituídas nas próximas telas
 const Provisoria = ({ titulo }) => (
@@ -61,6 +64,12 @@ export function AppRoutes() {
         <Route path="catalogo/:id" element={<DetalheProdutoPage />} />
         <Route path="pedido" element={<MeuPedidoPage />} />
         <Route path="pedido/enviado" element={<PedidoEnviadoPage />} />
+      </Route>
+
+      {/* Área do dono: rota oculta (acessível apenas digitando a URL) */}
+      <Route path="admin" element={<LayoutAdmin />}>
+        <Route index element={<PainelDonoPage />} />
+        <Route path="agenda" element={<AgendaDiaPage />} />
       </Route>
     </Routes>
   );

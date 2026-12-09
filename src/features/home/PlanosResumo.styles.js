@@ -9,12 +9,23 @@ export const Secao = styled.section`
   padding: ${({ theme }) => theme.espacos.lg};
   border-radius: ${({ theme }) => theme.raios.xxl};
   background: ${({ theme }) => theme.cores.superficieBaixa};
+
+  ${({ theme }) => theme.media.md} {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: ${({ theme }) => theme.espacos.xxl};
+  }
 `;
 
 export const Conteudo = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.espacos.sm};
+
+  ${({ theme }) => theme.media.md} {
+    max-width: 576px;
+  }
 `;
 
 export const LinhaEtiqueta = styled.div`
@@ -43,6 +54,10 @@ export const Titulo = styled.h2`
   ${({ theme }) => theme.tipografia.headlineLgMobile}
   color: ${({ theme }) => theme.cores.sobreFundo};
   text-wrap: balance;
+
+  ${({ theme }) => theme.media.md} {
+    ${({ theme }) => theme.tipografia.headlineLg}
+  }
 `;
 
 export const Descricao = styled.p`
@@ -55,6 +70,7 @@ export const Botao = styled(Link)`
   ${({ theme }) => theme.tipografia.labelLg}
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: ${({ theme }) => theme.espacos.sm};
   padding: 8px 8px 8px ${({ theme }) => theme.espacos.lg};
   border-radius: ${({ theme }) => theme.raios.pilula};

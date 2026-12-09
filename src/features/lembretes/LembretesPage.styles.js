@@ -166,6 +166,14 @@ export const BotaoEnviar = styled.button`
   }
 `;
 
+export const AcoesCard = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.espacos.sm};
+  flex-shrink: 0;
+`;
+
 export const BotaoAgenda = styled(Link)`
   ${({ theme }) => theme.tipografia.labelMd}
   display: inline-flex;
@@ -176,6 +184,8 @@ export const BotaoAgenda = styled(Link)`
   border-radius: ${({ theme }) => theme.raios.pilula};
   background: ${({ theme }) => theme.cores.superficieBaixa};
   color: ${({ theme }) => theme.cores.sobreFundo};
+  border: 1px solid
+    color-mix(in srgb, ${({ theme }) => theme.cores.contornoSuave} 60%, transparent);
   transition: background ${({ theme }) => theme.movimento.estado};
 
   &:hover {
@@ -188,93 +198,4 @@ export const Aviso = styled.p`
   padding: ${({ theme }) => theme.espacos.xxl} 0;
   text-align: center;
   color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
-`;
-
-/* ---------- Modal de prévia da mensagem ---------- */
-
-export const ModalFundo = styled.div`
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: ${({ theme }) => theme.espacos.md};
-  background: color-mix(in srgb, ${({ theme }) => theme.cores.sobreFundo} 50%, transparent);
-`;
-
-export const ModalCartao = styled.div`
-  width: 100%;
-  max-width: 420px;
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.espacos.md};
-  padding: ${({ theme }) => theme.espacos.lg};
-  border-radius: ${({ theme }) => theme.raios.xxl};
-  background: ${({ theme }) => theme.cores.superficieMaisBaixa};
-  box-shadow: ${({ theme }) => theme.sombras.lg};
-`;
-
-export const ModalTopo = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: ${({ theme }) => theme.espacos.sm};
-`;
-
-export const ModalTitulo = styled.h2`
-  ${({ theme }) => theme.tipografia.headlineSm}
-  color: ${({ theme }) => theme.cores.sobreFundo};
-`;
-
-export const BotaoFecharModal = styled.button`
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: ${({ theme }) => theme.raios.pilula};
-  background: ${({ theme }) => theme.cores.superficieBaixa};
-  color: ${({ theme }) => theme.cores.sobreFundo};
-`;
-
-export const CaixaMensagem = styled.p`
-  ${({ theme }) => theme.tipografia.bodyMd}
-  padding: ${({ theme }) => theme.espacos.md};
-  border-radius: ${({ theme }) => theme.raios.xl};
-  background: ${({ theme }) => theme.cores.superficieBaixa};
-  color: ${({ theme }) => theme.cores.sobreFundo};
-  white-space: pre-line;
-`;
-
-export const ModalAcoes = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.espacos.sm};
-
-  ${({ theme }) => theme.media.md} {
-    flex-direction: row;
-  }
-`;
-
-export const BotaoCopiar = styled.button`
-  ${({ theme }) => theme.tipografia.labelMd}
-  flex: 1;
-  padding: 12px ${({ theme }) => theme.espacos.md};
-  border-radius: ${({ theme }) => theme.raios.pilula};
-  background: ${({ theme }) => theme.cores.superficieBaixa};
-  color: ${({ theme }) => theme.cores.sobreFundo};
-`;
-
-export const BotaoWhatsapp = styled.a`
-  ${({ theme }) => theme.tipografia.labelMd}
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: ${({ theme }) => theme.espacos.xs};
-  padding: 12px ${({ theme }) => theme.espacos.md};
-  border-radius: ${({ theme }) => theme.raios.pilula};
-  background: ${({ theme }) => theme.cores.whatsapp};
-  color: ${({ theme }) => theme.cores.sobrePrimaria};
 `;

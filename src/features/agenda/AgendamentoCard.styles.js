@@ -29,6 +29,7 @@ export const Cartao = styled.article`
 
 export const CartaoHistorico = styled(Cartao)`
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: ${({ theme }) => theme.espacos.md};

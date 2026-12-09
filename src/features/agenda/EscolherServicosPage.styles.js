@@ -9,6 +9,10 @@ export const Coluna = styled.div`
 export const Titulo = styled.h1`
   ${({ theme }) => theme.tipografia.headlineLgMobile}
   color: ${({ theme }) => theme.cores.sobreFundo};
+
+  ${({ theme }) => theme.media.md} {
+    ${({ theme }) => theme.tipografia.headlineLg}
+  }
 `;
 
 export const Subtitulo = styled.p`
@@ -33,6 +37,12 @@ export const Resumo = styled.div`
   background: ${({ theme }) => theme.cores.primaria};
   color: ${({ theme }) => theme.cores.sobrePrimaria};
   box-shadow: ${({ theme }) => theme.sombras.lg};
+
+  ${({ theme }) => theme.media.md} {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 `;
 
 export const Contagem = styled.p`
@@ -48,6 +58,7 @@ export const Total = styled.p`
 
 export const BotaoContinuar = styled.button`
   ${({ theme }) => theme.tipografia.labelLg}
+  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -58,6 +69,11 @@ export const BotaoContinuar = styled.button`
   background: ${({ theme }) => theme.cores.superficieMaisBaixa};
   color: ${({ theme }) => theme.cores.primaria};
   transition: background ${({ theme }) => theme.movimento.estado};
+
+  ${({ theme }) => theme.media.md} {
+    width: auto;
+    flex-shrink: 0;
+  }
 
   &:hover:not(:disabled) {
     background: ${({ theme }) => theme.cores.superficieBaixa};

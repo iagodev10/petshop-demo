@@ -70,6 +70,7 @@ export const Detalhe = styled.p`
 
 export const ProximoBanho = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: ${({ theme }) => theme.espacos.sm};
@@ -99,6 +100,7 @@ export const Valor = styled.span`
 
 export const Acoes = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: ${({ theme }) => theme.espacos.sm};
 `;

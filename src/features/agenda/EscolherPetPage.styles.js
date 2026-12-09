@@ -10,6 +10,10 @@ export const Coluna = styled.div`
 export const Titulo = styled.h1`
   ${({ theme }) => theme.tipografia.headlineLgMobile}
   color: ${({ theme }) => theme.cores.sobreFundo};
+
+  ${({ theme }) => theme.media.md} {
+    ${({ theme }) => theme.tipografia.headlineLg}
+  }
 `;
 
 export const Subtitulo = styled.p`
@@ -21,6 +25,10 @@ export const Lista = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   gap: ${({ theme }) => theme.espacos.md};
+
+  ${({ theme }) => theme.media.md} {
+    grid-template-columns: repeat(2, 1fr);
+  }
 `;
 
 export const CartaoNovo = styled(Link)`
@@ -61,6 +69,10 @@ export const BotaoContinuar = styled.button`
   background: ${({ theme }) => theme.cores.primaria};
   color: ${({ theme }) => theme.cores.sobrePrimaria};
   transition: background ${({ theme }) => theme.movimento.estado};
+
+  ${({ theme }) => theme.media.md} {
+    width: auto;
+  }
 
   &:hover:not(:disabled) {
     background: ${({ theme }) => theme.cores.primariaContainer};

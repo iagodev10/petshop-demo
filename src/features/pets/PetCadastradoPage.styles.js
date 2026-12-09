@@ -54,6 +54,10 @@ export const Textos = styled.div`
 export const Titulo = styled.h1`
   ${({ theme }) => theme.tipografia.headlineLgMobile}
   color: ${({ theme }) => theme.cores.sobreFundo};
+
+  ${({ theme }) => theme.media.md} {
+    ${({ theme }) => theme.tipografia.headlineLg}
+  }
 `;
 
 export const Descricao = styled.p`

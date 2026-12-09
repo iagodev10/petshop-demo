@@ -299,6 +299,7 @@ const CartaoRodape = styled.div`
 
   ${({ theme }) => theme.media.md} {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     padding: ${({ theme }) => theme.espacos.xxl};
   }

@@ -26,6 +26,10 @@ export const Etiqueta = styled.p`
 export const Titulo = styled.h2`
   ${({ theme }) => theme.tipografia.headlineLgMobile}
   color: ${({ theme }) => theme.cores.sobreFundo};
+
+  ${({ theme }) => theme.media.md} {
+    ${({ theme }) => theme.tipografia.headlineLg}
+  }
 `;
 
 export const BotaoSeta = styled(Link)`
@@ -55,6 +59,15 @@ export const Lista = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   gap: ${({ theme }) => theme.espacos.md};
+  align-items: stretch;
+
+  ${({ theme }) => theme.media.md} {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  ${({ theme }) => theme.media.lg} {
+    grid-template-columns: repeat(4, 1fr);
+  }
 `;
 
 /* Moldura da foto: proporção 4:3, com fundo cinza se a foto faltar */

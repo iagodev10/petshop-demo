@@ -11,6 +11,12 @@ export const Cabecalho = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.espacos.md};
+
+  ${({ theme }) => theme.media.md} {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
 `;
 
 export const Tutor = styled.p`
@@ -21,6 +27,10 @@ export const Tutor = styled.p`
 export const Titulo = styled.h1`
   ${({ theme }) => theme.tipografia.headlineLgMobile}
   color: ${({ theme }) => theme.cores.sobreFundo};
+
+  ${({ theme }) => theme.media.md} {
+    ${({ theme }) => theme.tipografia.headlineLg}
+  }
 `;
 
 export const BotaoAdicionar = styled(Link)`
@@ -29,6 +39,10 @@ export const BotaoAdicionar = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: ${({ theme }) => theme.espacos.xs};
+
+  ${({ theme }) => theme.media.md} {
+    align-self: auto;
+  }
   padding: 12px ${({ theme }) => theme.espacos.lg};
   border-radius: ${({ theme }) => theme.raios.pilula};
   background: ${({ theme }) => theme.cores.primaria};
@@ -48,6 +62,15 @@ export const Lista = styled.section`
   display: grid;
   grid-template-columns: 1fr;
   gap: ${({ theme }) => theme.espacos.md};
+  align-items: stretch;
+
+  ${({ theme }) => theme.media.md} {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  ${({ theme }) => theme.media.lg} {
+    grid-template-columns: repeat(3, 1fr);
+  }
 `;
 
 export const Aviso = styled.p`

@@ -127,6 +127,7 @@ export const NotaSubstituicao = styled.p`
 
 export const ResumoPlano = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: ${({ theme }) => theme.espacos.md};

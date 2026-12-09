@@ -152,6 +152,7 @@ export const Descricao = styled.p`
 
 export const LinhaAcoes = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: ${({ theme }) => theme.espacos.md};
   padding-top: ${({ theme }) => theme.espacos.sm};
@@ -192,6 +193,7 @@ export const ValorQtd = styled.span`
 export const BotaoAdicionar = styled.button`
   ${({ theme }) => theme.tipografia.labelLg}
   flex: 1;
+  min-width: 180px;
   padding: 14px ${({ theme }) => theme.espacos.lg};
   border-radius: ${({ theme }) => theme.raios.pilula};
   background: ${({ theme }) => theme.cores.primaria};

@@ -103,9 +103,10 @@ export function LembretesPage() {
                   </S.Info>
                 </S.Esquerda>
 
-                {info.status === 'agendado' ? (
-                  <S.BotaoAgenda to="/agendamentos">Ver agenda</S.BotaoAgenda>
-                ) : (
+                <S.AcoesCard>
+                  {info.status === 'agendado' && (
+                    <S.BotaoAgenda to="/agendamentos">Ver agenda</S.BotaoAgenda>
+                  )}
                   <S.BotaoEnviar
                     type="button"
                     $destaque={info.status === 'ideal'}
@@ -116,7 +117,7 @@ export function LembretesPage() {
                     </span>
                     Simular envio
                   </S.BotaoEnviar>
-                )}
+                </S.AcoesCard>
               </S.Cartao>
             ))}
           </S.Lista>

@@ -8,11 +8,15 @@ const tons = (cores) => ({
   neutro: { fundo: cores.superficieMedia, icone: cores.sobreFundo },
 });
 
-/* Grade de 2 colunas no celular */
+/* Grade de 2 colunas no celular e 4 no tablet/desktop */
 export const Secao = styled.section`
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: ${({ theme }) => theme.espacos.md};
+
+  ${({ theme }) => theme.media.md} {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 `;
 
 export const Cartao = styled.div`

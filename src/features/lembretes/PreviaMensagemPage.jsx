@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import { CabecalhoFoco } from '../../components/layout/CabecalhoFoco';
 import { tutorDemo } from '../../config/demo';
 import { loja } from '../../config/loja';
+import { formatarDataHoraCurta } from '../../lib/formatarData';
 import { calcularLembretePet } from '../../lib/proximoBanho';
 import { useAssinatura } from '../agenda/useAssinatura';
 import { usePet } from '../pets/usePet';
@@ -71,19 +72,28 @@ export function PreviaMensagemPage() {
             <S.Balao>
               <S.TextoMensagem>
                 Oi, {primeiroNome}!{' '}
-                {info.dias !== null ? (
+                {info.status === 'agendado' ? (
+                  <>
+                    Lembrando que o banho de <strong>{pet.nome}</strong> está marcado para{' '}
+                    <strong>{formatarDataHoraCurta(info.referencia)}</strong>. Precisa confirmar
+                    ou ajustar o horário?
+                  </>
+                ) : info.dias !== null ? (
                   <>
                     Está na hora do banho de <strong>{pet.nome}</strong> (completou {info.dias}{' '}
                     {info.dias === 1 ? 'dia' : 'dias'} desde o último cuidado).{' '}
+                    {temPlano
+                      ? 'Quer agendar um horário esta semana usando seu plano?'
+                      : 'Quer reservar um horário especial esta semana?'}
                   </>
                 ) : (
                   <>
                     Ainda não registramos o primeiro banho de <strong>{pet.nome}</strong> por aqui.{' '}
+                    {temPlano
+                      ? 'Quer agendar um horário esta semana usando seu plano?'
+                      : 'Quer reservar um horário especial esta semana?'}
                   </>
                 )}
-                {temPlano
-                  ? 'Quer agendar um horário esta semana usando seu plano?'
-                  : 'Quer reservar um horário especial esta semana?'}
               </S.TextoMensagem>
 
               <S.RodapeMensagem>

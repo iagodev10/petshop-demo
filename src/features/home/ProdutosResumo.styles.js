@@ -8,6 +8,7 @@ export const Grade = styled.div`
 `;
 
 export const Item = styled(Link)`
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.espacos.sm};

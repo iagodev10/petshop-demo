@@ -17,6 +17,11 @@ export const Secao = styled.section`
   padding: ${({ theme }) => theme.espacos.lg};
   border-radius: ${({ theme }) => theme.raios.xxl};
   background: ${({ theme }) => theme.cores.primariaContainer};
+
+  ${({ theme }) => theme.media.md} {
+    min-height: 540px;
+    padding: ${({ theme }) => theme.espacos.xxl};
+  }
 `;
 
 /* Camada 1: foto de fundo, cobrindo o cartão inteiro */
@@ -92,6 +97,11 @@ export const Titulo = styled.h1`
   text-align: center;
   padding-top: ${({ theme }) => theme.espacos.sm};
   color: ${({ theme }) => theme.cores.sobrePrimaria};
+
+  ${({ theme }) => theme.media.md} {
+    ${({ theme }) => theme.tipografia.displayXl}
+    line-height: 1;
+  }
 `;
 
 /* ---------- Base: texto e botões ---------- */
@@ -103,24 +113,42 @@ export const Base = styled.div`
   flex-direction: column;
   gap: ${({ theme }) => theme.espacos.lg};
   padding-top: ${({ theme }) => theme.espacos.xxl};
+
+  ${({ theme }) => theme.media.md} {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
 `;
 
 export const Textos = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.espacos.xs};
+
+  ${({ theme }) => theme.media.md} {
+    max-width: 448px;
+  }
 `;
 
 export const Chamada = styled.p`
   ${({ theme }) => theme.tipografia.headlineLgMobile}
   color: ${({ theme }) => theme.cores.sobrePrimaria};
   text-wrap: balance;
+
+  ${({ theme }) => theme.media.md} {
+    ${({ theme }) => theme.tipografia.headlineLg}
+  }
 `;
 
 export const Descricao = styled.p`
   ${({ theme }) => theme.tipografia.bodyMd}
   color: ${({ theme }) => theme.cores.sobrePrimariaContainer};
   text-wrap: pretty;
+
+  ${({ theme }) => theme.media.md} {
+    ${({ theme }) => theme.tipografia.bodyLg}
+  }
 `;
 
 export const Botoes = styled.div`
