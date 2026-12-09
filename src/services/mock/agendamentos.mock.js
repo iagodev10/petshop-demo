@@ -1,6 +1,6 @@
 import { delay, lerLista, salvarLista } from './utils';
 import { agendamentosSeed } from './dados/agendamentos';
-import { consumirBanho } from './assinaturas.mock';
+import { consumirBanho, devolverBanho } from './assinaturas.mock';
 import { agenda } from '../../config/agenda';
 import { tutorDemo } from '../../config/demo';
 
@@ -50,5 +50,27 @@ export const agendamentosMock = {
     salvarLista(CHAVE, [...lista, novo]);
     if (dados.usouPlano) consumirBanho(dados.petId);
     return novo;
+  },
+
+  async listar() {
+    await delay();
+    return lerAgendamentos().filter((a) => a.tutorId === tutorDemo.id);
+  },
+
+  async cancelar(id) {
+    await delay();
+    const lista = lerAgendamentos();
+    const alvo = lista.find((a) => a.id === id && a.tutorId === tutorDemo.id);
+    if (!alvo) throw new Error('Agendamento não encontrado');
+    if (alvo.status === 'cancelado') return alvo;
+
+    const atualizado = { ...alvo, status: 'cancelado' };
+    salvarLista(
+      CHAVE,
+      lista.map((a) => (a.id === id ? atualizado : a))
+    );
+
+    if (alvo.usouPlano) devolverBanho(alvo.petId);
+    return atualizado;
   },
 };

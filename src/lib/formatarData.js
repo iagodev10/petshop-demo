@@ -11,3 +11,15 @@ export function formatarDataHora(data) {
 export function formatarDataHoraCurta(data) {
   return format(data, "dd/MM 'às' HH:mm", { locale: ptBR });
 }
+
+// formatarDataDiaHora(data) -> "Terça, 08/12 • 11:30"
+export function formatarDataDiaHora(data) {
+  const diaSemana = format(data, 'EEEE', { locale: ptBR }).replace('-feira', '');
+  const capitalizado = `${diaSemana.charAt(0).toUpperCase()}${diaSemana.slice(1)}`;
+  return `${capitalizado}, ${format(data, "dd/MM '•' HH:mm", { locale: ptBR })}`;
+}
+
+// formatarDataCurta(data) -> "10/11/2026"
+export function formatarDataCurta(data) {
+  return format(data, 'dd/MM/yyyy', { locale: ptBR });
+}

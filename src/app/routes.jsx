@@ -10,6 +10,17 @@ import { EscolherServicosPage } from '../features/agenda/EscolherServicosPage';
 import { EscolherHorarioPage } from '../features/agenda/EscolherHorarioPage';
 import { RevisarAgendamentoPage } from '../features/agenda/RevisarAgendamentoPage';
 import { AgendamentoConfirmadoPage } from '../features/agenda/AgendamentoConfirmadoPage';
+import { MeusAgendamentosPage } from '../features/agenda/MeusAgendamentosPage';
+import { PlanosPage } from '../features/planos/PlanosPage';
+import { AssinarPlanoPage } from '../features/planos/AssinarPlanoPage';
+import { AssinaturaAtivaPage } from '../features/planos/AssinaturaAtivaPage';
+import { LembretesPage } from '../features/lembretes/LembretesPage';
+import { PreviaMensagemPage } from '../features/lembretes/PreviaMensagemPage';
+import { CatalogoPage } from '../features/catalogo/CatalogoPage';
+import { DetalheProdutoPage } from '../features/catalogo/DetalheProdutoPage';
+import { MeuPedidoPage } from '../features/catalogo/MeuPedidoPage';
+import { PedidoEnviadoPage } from '../features/catalogo/PedidoEnviadoPage';
+import { GaleriaPage } from '../features/galeria/GaleriaPage';
 
 // Páginas provisórias: serão substituídas nas próximas telas
 const Provisoria = ({ titulo }) => (
@@ -26,9 +37,10 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="pets" element={<MeusPetsPage />} />
-        <Route path="planos" element={<Provisoria titulo="Planos mensais" />} />
-        <Route path="catalogo" element={<Provisoria titulo="Catálogo" />} />
-        <Route path="galeria" element={<Provisoria titulo="Galeria" />} />
+        <Route path="agendamentos" element={<MeusAgendamentosPage />} />
+        <Route path="planos" element={<PlanosPage />} />
+        <Route path="catalogo" element={<CatalogoPage />} />
+        <Route path="galeria" element={<GaleriaPage />} />
         <Route path="*" element={<Provisoria titulo="Página não encontrada" />} />
       </Route>
 
@@ -41,6 +53,14 @@ export function AppRoutes() {
         <Route path="agenda/confirmado/:id" element={<AgendamentoConfirmadoPage />} />
         <Route path="pets/novo" element={<CadastroPetPage />} />
         <Route path="pets/:id/cadastrado" element={<PetCadastradoPage />} />
+        <Route path="planos/assinar" element={<AssinarPlanoPage />} />
+        <Route path="assinatura" element={<AssinaturaAtivaPage />} />
+        <Route path="assinatura/:id" element={<AssinaturaAtivaPage />} />
+        <Route path="lembretes" element={<LembretesPage />} />
+        <Route path="lembretes/:petId/previa" element={<PreviaMensagemPage />} />
+        <Route path="catalogo/:id" element={<DetalheProdutoPage />} />
+        <Route path="pedido" element={<MeuPedidoPage />} />
+        <Route path="pedido/enviado" element={<PedidoEnviadoPage />} />
       </Route>
     </Routes>
   );

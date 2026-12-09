@@ -10,8 +10,7 @@ import {
   linksRodape,
 } from '../../config/navegacao';
 
-// Valor fixo por enquanto. Quando fizermos o catálogo, virá do carrinho.
-const ITENS_NO_PEDIDO = 2;
+import { usePedido } from '../../features/catalogo/PedidoContext';
 
 const linkWhatsapp = `https://wa.me/${loja.whatsapp}?text=${encodeURIComponent(
   `Olá! Vim pelo site da ${loja.nome}.`
@@ -341,6 +340,7 @@ const LinkWhatsapp = styled.a`
 
 export function Layout() {
   const [menuAberto, setMenuAberto] = useState(false);
+  const { totalItens } = usePedido();
   const fecharMenu = () => setMenuAberto(false);
 
   return (
@@ -376,10 +376,10 @@ export function Layout() {
 
             <BotaoLink
               to={acoesHeader.pedido.to}
-              aria-label={`${acoesHeader.pedido.label} com ${ITENS_NO_PEDIDO} itens`}
+              aria-label={`${acoesHeader.pedido.label} com ${totalItens} itens`}
             >
               <Icone nome={acoesHeader.pedido.icone} />
-              {ITENS_NO_PEDIDO > 0 && <Contador>{ITENS_NO_PEDIDO}</Contador>}
+              {totalItens > 0 && <Contador>{totalItens}</Contador>}
             </BotaoLink>
 
             <BotaoMenu

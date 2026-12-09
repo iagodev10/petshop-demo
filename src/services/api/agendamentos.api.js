@@ -25,4 +25,18 @@ export const agendamentosApi = {
     if (!resposta.ok) throw new Error('Erro ao criar agendamento');
     return resposta.json();
   },
+
+  async listar() {
+    const resposta = await fetch(`${BASE_URL}/agendamentos`);
+    if (!resposta.ok) throw new Error('Erro ao listar agendamentos');
+    return resposta.json();
+  },
+
+  async cancelar(id) {
+    const resposta = await fetch(`${BASE_URL}/agendamentos/${id}/cancelar`, {
+      method: 'PATCH',
+    });
+    if (!resposta.ok) throw new Error('Erro ao cancelar agendamento');
+    return resposta.json();
+  },
 };

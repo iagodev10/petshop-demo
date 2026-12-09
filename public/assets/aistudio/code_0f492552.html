@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria de Pets Atendidos — petshop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#156C3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#D4F5DF',
+        'on-success-container': '#0A381D',
+        'warning': '#A35200',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8CC',
+        'on-warning-container': '#4D2600',
+        'whatsapp': '#128C7E',
+        'on-whatsapp': '#121212',
+        'light-primary': '#012D1D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4332',
+        'light-on-primary-container': '#CFFBE2',
+        'light-secondary': '#AA3608',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD0',
+        'light-on-secondary-container': '#5E1700',
+        'light-tertiary': '#401B1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD8',
+        'light-on-tertiary-container': '#4C2524',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF6',
+        'light-surface-dim': '#DADAD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E8E8E5',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#A5D0B9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '56px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '72px', letterSpacing: '-2px', fontWeight: '900' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.2px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@700;800;900&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-24 lg:pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-3 z-40 px-md">
+      <div class="max-w-[1200px] mx-auto rounded-full bg-light-surface-container-lowest border border-light-outline-variant/40 shadow-sm px-4 py-2 flex items-center justify-between gap-sm">
+        <a href="../01-inicio/Inicio.html" class="flex items-center gap-xs pl-1">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">pets</span>
+          </span>
+          <span class="font-display font-black text-title-lg tracking-tight text-light-primary">petshop</span>
+        </a>
+        <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-1">
+          <a href="../01-inicio/Inicio.html" class="px-4 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Início</a>
+          <a href="../05-agendar-pet/AgendarPasso1.html" class="px-4 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Agendar</a>
+          <a href="../02-meus-pets/MeusPets.html" class="px-4 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Meus pets</a>
+          <a href="../11-planos-mensais/PlanosMensais.html" class="px-4 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Planos</a>
+          <a href="../16-catalogo/Catalogo.html" class="px-4 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">Catálogo</a>
+          <a href="../20-galeria/Galeria.html" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Galeria</a>
+        </nav>
+        <div class="flex items-center gap-xs">
+          <a href="../10-meus-agendamentos/MeusAgendamentos.html" aria-label="Minha conta" class="w-10 h-10 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+          </a>
+          <a href="../18-meu-pedido/MeuPedido.html" aria-label="Meu pedido" class="relative w-10 h-10 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-md pt-lg flex flex-col gap-lg">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-md">
+        <div>
+          <p class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider">03 — Galeria</p>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Pets atendidos</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Toque em qualquer foto para ver o nome do pet e o serviço realizado.</p>
+        </div>
+
+        <div class="flex items-center gap-xs">
+          <button type="button" onclick="filterGallery(&#39;Todos&#39;, this)" class="gal-pill px-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Todos</button>
+          <button type="button" onclick="filterGallery(&#39;Cães&#39;, this)" class="gal-pill px-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60 font-label text-label-md">Cães</button>
+          <button type="button" onclick="filterGallery(&#39;Gatos&#39;, this)" class="gal-pill px-md py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant/60 font-label text-label-md">Gatos</button>
+        </div>
+      </div>
+
+      <!-- Photo Grid -->
+      <section class="grid grid-cols-2 md:grid-cols-3 gap-md">
+        <button type="button" onclick="openLightbox(&#39;../../images/pet_thor.jpg&#39;, &#39;Thor&#39;, &#39;Banho Completo + Hidratação&#39;)" data-species="Cães" class="gal-item group relative aspect-[4/5] rounded-2xl overflow-hidden text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBO6NL0WyDLHYzxMg6moQErDvPbpo_u3v9X343nUAGBQNEloqPPlAm7ShlfW5Oa32bmi30u5eed2YN2QxP7Nxmn7zrS8edzZTdn8DDLhzzRxgQev0NfqOIaAGmSHJ8L5DPhDfH5BEFzxPDivb3Tm9yN8DRuGS_lTO9aC8WamlOIU51zCqM9tFP1mFSeUdzZNfq8rczdg8ljsd8suG35zRrmSF0F3Z5lFwvty9gzA_nBMg" alt="Thor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface font-label text-label-sm">Cães</span>
+          <div class="absolute inset-x-0 bottom-0 p-md bg-gradient-to-t from-light-primary/90 to-transparent text-light-on-primary">
+            <p class="font-title text-title-md">Thor</p>
+            <p class="font-body text-body-sm text-light-on-primary-container">Banho + Hidratação</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="openLightbox(&#39;../../images/gallery_cat_groom.jpg&#39;, &#39;Mia&#39;, &#39;Banho Felino + Escovação&#39;)" data-species="Gatos" class="gal-item group relative aspect-[4/5] rounded-2xl overflow-hidden text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAaysApwtMlBxuPfMt96w-UXAbPR0FdyOFAfv37-O_Eh8LZNpNTc895E7HUBQwYmw-8StmVg0MZ6XrM3g5Cxwjro1TirqzuOLqsgxNR7wGEQXQnDCSPlajzNVeNW_UrM-E0ErFdJGuXEiZYNMb_H_zFVbJMUD5owA6N2Hd0YpJMPiLxzf4uKtuKBmfDDP7k28vNXxTq5557VZIPvVWT1QfEISoE1rj9PiSNPLaEzYaiyL3XrxYWTqoy517c" alt="Mia" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface font-label text-label-sm">Gatos</span>
+          <div class="absolute inset-x-0 bottom-0 p-md bg-gradient-to-t from-light-primary/90 to-transparent text-light-on-primary">
+            <p class="font-title text-title-md">Mia</p>
+            <p class="font-body text-body-sm text-light-on-primary-container">Banho Felino</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="openLightbox(&#39;../../images/pet_mel.jpg&#39;, &#39;Mel&#39;, &#39;Tosa na Tesoura&#39;)" data-species="Cães" class="gal-item group relative aspect-[4/5] rounded-2xl overflow-hidden text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEy9cDhZUwy9quFmOK46EAhVadqt0SQ_if2f2SCgx4khLKQPgUHFSB6xUXKanbSPCmNwSrmgx5PPZxIyoA1T5NeUYukLi_TdBn3K4oqMdefPfKbmsLbznfs4p-IkSDDxGPAWza_MvsT1qiXZi4kaXktSCBltCD4yOwsTDy2xN9x9OQkqjKxL11TItKJUhLGoHav917oaS0R8CS3HPXUCndJ5-JoerolJtAf1Zn-zrwOw" alt="Mel" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface font-label text-label-sm">Cães</span>
+          <div class="absolute inset-x-0 bottom-0 p-md bg-gradient-to-t from-light-primary/90 to-transparent text-light-on-primary">
+            <p class="font-title text-title-md">Mel</p>
+            <p class="font-body text-body-sm text-light-on-primary-container">Tosa na Tesoura</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="openLightbox(&#39;../../images/pet_luna.jpg&#39;, &#39;Luna&#39;, &#39;Banho + Corte de Unhas&#39;)" data-species="Gatos" class="gal-item group relative aspect-[4/5] rounded-2xl overflow-hidden text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcX7cUnHwj9wGEfXbNLQCu81w2bbRpQ-pSMViiQjYGkJP44c0sJ8hIP3CqOsbW4vqNd_kzp4Jq_KKZcnjgGW76kJiPO4RaajMQCLXI1lfruXynYTCNX8K2-7G5p7o-mBC3zOU_pOOdQk40wOJ7dPF85RCYitgqNC10aAL-SIr7clKT5QBjbGigxfBdTc_aNy2PQFDgKYpdlS4ggvJTlIUubiZlgFMTGcYLIN1PE-5xWJ4" alt="Luna" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface font-label text-label-sm">Gatos</span>
+          <div class="absolute inset-x-0 bottom-0 p-md bg-gradient-to-t from-light-primary/90 to-transparent text-light-on-primary">
+            <p class="font-title text-title-md">Luna</p>
+            <p class="font-body text-body-sm text-light-on-primary-container">Banho + Unhas</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="openLightbox(&#39;../../images/pet_bob.jpg&#39;, &#39;Bob&#39;, &#39;Banho Hipoalergênico&#39;)" data-species="Cães" class="gal-item group relative aspect-[4/5] rounded-2xl overflow-hidden text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7FN8H2mXB-ZEa-shdiHIWtlcbLju6LARjODwhJTzdKhK9JmM8VNuqKol8L-WjIvgMiINi0M62LxqiagF70hxf5peCd7zdCkCL7phhD4zsEDWSZ-5jw4fWXHGv9LS4eSiH__qX5OnRveofqEtALI3lGYb9yxO9XwNesAONS8mGThfm4GC6Nbn-429-hvpXT3yOBADzue2jiL4CaIRWqVHhiAWHSdqV1lMofd_0bpmUjg" alt="Bob" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface font-label text-label-sm">Cães</span>
+          <div class="absolute inset-x-0 bottom-0 p-md bg-gradient-to-t from-light-primary/90 to-transparent text-light-on-primary">
+            <p class="font-title text-title-md">Bob</p>
+            <p class="font-body text-body-sm text-light-on-primary-container">Banho Hipoalergênico</p>
+          </div>
+        </button>
+
+        <button type="button" onclick="openLightbox(&#39;../../images/service_hidratacao.jpg&#39;, &#39;Pipoca&#39;, &#39;Spa Hidratação&#39;)" data-species="Cães" class="gal-item group relative aspect-[4/5] rounded-2xl overflow-hidden text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbQlmX8EckrfL-ui0krq0aHomaxwbhi-WOxMI7Y-XY7pJkCoQLe3G7y_iNqU0tLd3sYJpS_8vOru2c9Z8InduvIfVFvlHFX9hjSyS0H6tQbhfPqsPe8MnvKKocNx0WEDEIkzRxHcG9jIYCxcu-YlJo0dKhCsoAPvWgEQNqQooU0TJgGxa-VqrbMe_Q1rvFJI6vIXHi5CPFdPqbf0XfYc5M15ZFgRxmpH3CXZP3MeweNI-4REPCXd5Nj7WZCg" alt="Pipoca" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface-container-lowest/90 text-light-on-surface font-label text-label-sm">Cães</span>
+          <div class="absolute inset-x-0 bottom-0 p-md bg-gradient-to-t from-light-primary/90 to-transparent text-light-on-primary">
+            <p class="font-title text-title-md">Pipoca</p>
+            <p class="font-body text-body-sm text-light-on-primary-container">Spa Hidratação</p>
+          </div>
+        </button>
+      </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="hidden fixed inset-0 z-50 bg-light-scrim/75 flex items-center justify-center p-md" role="dialog" aria-modal="true">
+      <div class="max-w-md w-full rounded-2xl bg-light-surface-container-lowest overflow-hidden shadow-xl">
+        <div class="relative aspect-square">
+          <img id="lb-img" src alt class="w-full h-full object-cover">
+          <button type="button" onclick="document.getElementById(&#39;lightbox&#39;).classList.add(&#39;hidden&#39;)" aria-label="Fechar" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="p-lg flex items-center justify-between gap-md">
+          <div>
+            <h2 id="lb-name" class="font-headline text-headline-sm text-light-on-surface"></h2>
+            <p id="lb-service" class="font-body text-body-md text-light-on-surface-variant"></p>
+          </div>
+          <a href="../05-agendar-pet/AgendarPasso1.html" class="px-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Agendar igual</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav aria-label="Menu inferior" class="lg:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/40 shadow-lg px-2 py-1.5 grid grid-cols-5 gap-1">
+      <a href="../01-inicio/Inicio.html" class="flex flex-col items-center justify-center py-1 rounded-full text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">Início</span>
+      </a>
+      <a href="../05-agendar-pet/AgendarPasso1.html" class="flex flex-col items-center justify-center py-1 rounded-full text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+        <span class="font-label text-label-sm">Agendar</span>
+      </a>
+      <a href="../02-meus-pets/MeusPets.html" class="flex flex-col items-center justify-center py-1 rounded-full text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">pets</span>
+        <span class="font-label text-label-sm">Pets</span>
+      </a>
+      <a href="../11-planos-mensais/PlanosMensais.html" class="flex flex-col items-center justify-center py-1 rounded-full text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+        <span class="font-label text-label-sm">Planos</span>
+      </a>
+      <a href="../16-catalogo/Catalogo.html" class="flex flex-col items-center justify-center py-1 rounded-full text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+        <span class="font-label text-label-sm">Loja</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function filterGallery(species, btn) {
+      document.querySelectorAll('.gal-pill').forEach(el => {
+        el.classList.remove('bg-light-primary', 'text-light-on-primary');
+        el.classList.add('bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant/60');
+      });
+      btn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface', 'border', 'border-light-outline-variant/60');
+      btn.classList.add('bg-light-primary', 'text-light-on-primary');
+      document.querySelectorAll('.gal-item').forEach(item => {
+        item.classList.toggle('hidden', species !== 'Todos' && item.dataset.species !== species);
+      });
+    }
+    function openLightbox(src, name, service) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-img').alt = name;
+      document.getElementById('lb-name').textContent = name;
+      document.getElementById('lb-service').textContent = service;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

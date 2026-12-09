@@ -8,4 +8,34 @@ export const assinaturasApi = {
     if (!resposta.ok) throw new Error('Erro ao buscar o plano');
     return resposta.json();
   },
+
+  async listarAtivas() {
+    const resposta = await fetch(`${BASE_URL}/assinaturas`);
+    if (!resposta.ok) throw new Error('Erro ao listar assinaturas');
+    return resposta.json();
+  },
+
+  async buscar(id) {
+    const resposta = await fetch(`${BASE_URL}/assinaturas/${id}`);
+    if (!resposta.ok) throw new Error('Assinatura não encontrada');
+    return resposta.json();
+  },
+
+  async assinar(dados) {
+    const resposta = await fetch(`${BASE_URL}/assinaturas`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dados),
+    });
+    if (!resposta.ok) throw new Error('Erro ao assinar plano');
+    return resposta.json();
+  },
+
+  async cancelar(id) {
+    const resposta = await fetch(`${BASE_URL}/assinaturas/${id}/cancelar`, {
+      method: 'PATCH',
+    });
+    if (!resposta.ok) throw new Error('Erro ao cancelar assinatura');
+    return resposta.json();
+  },
 };

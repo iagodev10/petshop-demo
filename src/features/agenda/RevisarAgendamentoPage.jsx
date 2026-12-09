@@ -22,6 +22,10 @@ export function RevisarAgendamentoPage() {
   const { data: assinatura } = useAssinatura(rascunho.petId);
   const criar = useCriarAgendamento();
   const [usarPlano, setUsarPlano] = useState(true);
+  const [concluido, setConcluido] = useState(false);
+
+  // Após confirmar, evita que limpar() acione os redirecionamentos abaixo antes de sair da página
+  if (concluido || criar.isSuccess) return null;
 
   // Falta alguma escolha dos passos anteriores: volta ao passo que falta
   if (!rascunho.petId || isError) return <Navigate to="/agenda" replace />;
@@ -56,9 +60,9 @@ export function RevisarAgendamentoPage() {
       },
       {
         onSuccess: (novo) => {
-          navigate(`/agenda/confirmado/${novo.id}`, { replace: true });
-          // O agendamento já foi salvo, então o rascunho não serve mais
+          setConcluido(true);
           limpar();
+          navigate(`/agenda/confirmado/${novo.id}`, { replace: true });
         },
       }
     );

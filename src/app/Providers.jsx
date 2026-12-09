@@ -4,6 +4,7 @@ import { ThemeProvider } from 'styled-components';
 import { tema } from '../config/tema';
 import { GlobalStyle } from '../styles/GlobalStyle';
 import { AgendamentoProvider } from '../features/agenda/AgendamentoContext';
+import { PedidoProvider } from '../features/catalogo/PedidoContext';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { refetchOnWindowFocus: false, retry: false } },
@@ -15,7 +16,9 @@ export function Providers({ children }) {
       <ThemeProvider theme={tema}>
         <GlobalStyle />
         <BrowserRouter>
-          <AgendamentoProvider>{children}</AgendamentoProvider>
+          <AgendamentoProvider>
+            <PedidoProvider>{children}</PedidoProvider>
+          </AgendamentoProvider>
         </BrowserRouter>
       </ThemeProvider>
     </QueryClientProvider>

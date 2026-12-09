@@ -4,6 +4,10 @@ import { agendamentosMock } from './mock/agendamentos.mock';
 import { agendamentosApi } from './api/agendamentos.api';
 import { assinaturasMock } from './mock/assinaturas.mock';
 import { assinaturasApi } from './api/assinaturas.api';
+import { produtosMock } from './mock/produtos.mock';
+import { produtosApi } from './api/produtos.api';
+import { galeriaMock } from './mock/galeria.mock';
+import { galeriaApi } from './api/galeria.api';
 
 // VITE_USE_MOCK=true (ou sem VITE_API_URL) -> dados locais (demo)
 // VITE_USE_MOCK=false com VITE_API_URL     -> API real
@@ -14,3 +18,5 @@ const usarMock =
 export const petsService = usarMock ? petsMock : petsApi;
 export const agendamentosService = usarMock ? agendamentosMock : agendamentosApi;
 export const assinaturasService = usarMock ? assinaturasMock : assinaturasApi;
+export const produtosService = usarMock ? produtosMock : produtosApi;
+export const galeriaService = usarMock ? galeriaMock : galeriaApi;

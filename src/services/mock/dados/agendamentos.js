@@ -1,5 +1,5 @@
 import { agenda } from '../../../config/agenda';
-import { diasDepois } from '../utils';
+import { diasAtras, diasDepois } from '../utils';
 
 // Converte (dias à frente, '14:30') em uma data ISO
 const emHorario = (dias, hora) => {
@@ -11,7 +11,7 @@ const emHorario = (dias, hora) => {
 // { id, petId, tutorId, servicos: ['banho'], inicio (ISO), total, usouPlano, valorAPagar, status }
 // status: 'confirmado' | 'concluido' | 'cancelado'
 export const agendamentosSeed = [
-  // Agendamento da Mel (cliente da demo)
+  // Agendamento futuro da Mel (cliente da demo)
   {
     id: 'ag-1',
     petId: 'pet-2',
@@ -22,6 +22,30 @@ export const agendamentosSeed = [
     usouPlano: false,
     valorAPagar: 95,
     status: 'confirmado',
+  },
+
+  // Histórico do tutor da demo (para a aba Histórico já começar com exemplos)
+  {
+    id: 'ag-hist-1',
+    petId: 'pet-1',
+    tutorId: 'tutor-1',
+    servicos: ['banho'],
+    inicio: diasAtras(25),
+    total: 85,
+    usouPlano: false,
+    valorAPagar: 85,
+    status: 'concluido',
+  },
+  {
+    id: 'ag-hist-2',
+    petId: 'pet-3',
+    tutorId: 'tutor-1',
+    servicos: ['banho'],
+    inicio: diasAtras(33),
+    total: 55,
+    usouPlano: false,
+    valorAPagar: 55,
+    status: 'cancelado',
   },
 
   // Ocupação de OUTROS clientes, para a agenda não parecer vazia na demo.
