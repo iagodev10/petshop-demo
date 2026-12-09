@@ -3,3 +3,9 @@ export const rotulosPorte = {
   medio: 'Porte Médio',
   grande: 'Porte Grande',
 };
+
+export const siglasPorte = {
+  pequeno: 'P',
+  medio: 'M',
+  grande: 'G',
+};

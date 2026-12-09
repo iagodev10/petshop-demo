@@ -5,6 +5,9 @@ import { HomePage } from '../features/home/HomePage';
 import { MeusPetsPage } from '../features/pets/MeusPetsPage';
 import { CadastroPetPage } from '../features/pets/CadastroPetPage';
 import { PetCadastradoPage } from '../features/pets/PetCadastradoPage';
+import { EscolherPetPage } from '../features/agenda/EscolherPetPage';
+import { EscolherServicosPage } from '../features/agenda/EscolherServicosPage';
+
 
 
 // Páginas provisórias: serão substituídas nas próximas telas
@@ -21,7 +24,6 @@ export function AppRoutes() {
       {/* Layout normal: header, barra inferior e rodapé */}
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="agenda" element={<Provisoria titulo="Agenda" />} />
         <Route path="pets" element={<MeusPetsPage />} />
         <Route path="planos" element={<Provisoria titulo="Planos mensais" />} />
         <Route path="catalogo" element={<Provisoria titulo="Catálogo" />} />
@@ -31,6 +33,9 @@ export function AppRoutes() {
 
       {/* Layout de foco: formulários e fluxos, sem menu nem rodapé */}
       <Route element={<LayoutFoco />}>
+        <Route path="agenda" element={<EscolherPetPage />} />
+        <Route path="agenda/servicos" element={<EscolherServicosPage />} />
+        <Route path="agenda/horario" element={<Provisoria titulo="Passo 3: data e hora" />} />
         <Route path="pets/novo" element={<CadastroPetPage />} />
         <Route path="pets/:id/cadastrado" element={<PetCadastradoPage />} />
       </Route>
