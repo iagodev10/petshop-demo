@@ -148,12 +148,30 @@ export const BotaoPrincipal = styled(Link)`
   }
 `;
 
+export const LinksRodape = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: ${({ theme }) => theme.espacos.md};
+  padding-top: ${({ theme }) => theme.espacos.xs};
+`;
+
 export const LinkAgendamentos = styled(Link)`
   ${({ theme }) => theme.tipografia.labelMd}
-  padding-top: ${({ theme }) => theme.espacos.xs};
   color: ${({ theme }) => theme.cores.primaria};
 
   &:hover {
+    text-decoration: underline;
+  }
+`;
+
+export const LinkReenviarWhatsapp = styled.a`
+  ${({ theme }) => theme.tipografia.labelMd}
+  color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
+
+  &:hover {
+    color: ${({ theme }) => theme.cores.primaria};
     text-decoration: underline;
   }
 `;

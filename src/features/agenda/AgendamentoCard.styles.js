@@ -122,7 +122,35 @@ export const Pagamento = styled.span`
 
 export const Acoes = styled.div`
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: ${({ theme }) => theme.espacos.sm};
+`;
+
+export const BotaoWhatsapp = styled.a`
+  ${({ theme }) => theme.tipografia.labelMd}
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.pilula};
+  background: ${({ theme }) => theme.cores.sucessoContainer};
+  color: ${({ theme }) => theme.cores.sobreSucessoContainer};
+  transition: opacity ${({ theme }) => theme.movimento.estado};
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  .material-symbols-outlined {
+    font-size: 16px;
+  }
+`;
+
+export const LadoDireitoHistorico = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: ${({ theme }) => theme.espacos.sm};
 `;
 

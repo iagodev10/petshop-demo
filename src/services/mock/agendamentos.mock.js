@@ -190,6 +190,7 @@ export const agendamentosMock = {
       id: anterior.id,
       tutorId: tutorDemo.id,
       status: 'confirmado',
+      remarcadoDeInicio: anterior.inicio,
       remarcadoEm: new Date().toISOString(),
     };
 
@@ -220,7 +221,11 @@ export const agendamentosMock = {
     if (!alvo) throw new Error('Agendamento não encontrado');
     if (alvo.status === 'cancelado') return alvo;
 
-    const atualizado = { ...alvo, status: 'cancelado' };
+    const atualizado = {
+      ...alvo,
+      status: 'cancelado',
+      canceladoEm: new Date().toISOString(),
+    };
     salvarLista(
       CHAVE,
       lista.map((a) => (a.id === id ? atualizado : a))

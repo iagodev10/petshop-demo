@@ -5,17 +5,21 @@ import { CabecalhoFoco } from '../../components/layout/CabecalhoFoco';
 import { Conteudo } from '../../components/layout/LayoutFoco.styles';
 import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { ProgressoPassos } from '../../components/ui/ProgressoPassos';
+import { agenda } from '../../config/agenda';
 import { buscarPlanoPorId } from '../../config/planos';
 import { rotulosPorte, siglasPorte } from '../../config/portes';
 import { servicos } from '../../config/servicos';
 import { calcularPreco, calcularTotal } from '../../lib/calcularPreco';
 import { formatarDataHora, formatarDataHoraCurta } from '../../lib/formatarData';
 import { formatarMoeda } from '../../lib/formatarMoeda';
+import { criarLinkWhatsapp, criarMensagemAgendamento } from '../../lib/whatsapp';
 import { usePet } from '../pets/usePet';
+import { useTutor } from '../pets/useTutor';
 import { useAgendamento } from './AgendamentoContext';
 import { useAgendamentoPorId } from './useAgendamentoPorId';
 import { useAssinatura } from './useAssinatura';
 import { useCriarAgendamento } from './useCriarAgendamento';
+import { useHorariosOcupados } from './useHorariosOcupados';
 import { useRemarcarAgendamento } from './useRemarcarAgendamento';
 import * as S from './RevisarAgendamentoPage.styles';
 
@@ -23,7 +27,9 @@ export function RevisarAgendamentoPage() {
   const navigate = useNavigate();
   const { rascunho, limpar } = useAgendamento();
   const { data: pet, isError } = usePet(rascunho.petId);
+  const { data: tutor } = useTutor();
   const { data: assinatura } = useAssinatura(rascunho.petId);
+  const { data: ocupados } = useHorariosOcupados(rascunho.remarcarDeId);
   const {
     data: agendamentoOriginal,
     isLoading: carregandoOriginal,
@@ -97,19 +103,43 @@ export function RevisarAgendamentoPage() {
     .filter(Boolean)
     .join(' + ');
 
-  function confirmar() {
-    if (!pet || (remarcando && !agendamentoOriginal)) return;
-    const dados = {
-      petId: pet.id,
-      servicos: rascunho.servicos,
-      inicio: inicio.toISOString(),
-      total,
-      usouPlano: aplicarPlano && cobreBanho,
-      usouHidratacaoPlano: aplicarPlano && cobreHidratacao,
-      usouBeneficioPlano: aplicarPlano,
-      descontoPlano: aplicarPlano ? abatimentoTotal : 0,
-      valorAPagar,
-    };
+  const inicioMs = inicio.getTime();
+  const ocupadosNoHorario = (ocupados ?? []).filter(
+    (iso) => new Date(iso).getTime() === inicioMs
+  ).length;
+  const horarioIndisponivel = ocupadosNoHorario >= agenda.vagasPorHorario;
+
+  const dadosAgendamento = {
+    petId: pet?.id,
+    servicos: rascunho.servicos,
+    inicio: inicio.toISOString(),
+    total,
+    usouPlano: aplicarPlano && cobreBanho,
+    usouHidratacaoPlano: aplicarPlano && cobreHidratacao,
+    usouBeneficioPlano: aplicarPlano,
+    descontoPlano: aplicarPlano ? abatimentoTotal : 0,
+    valorAPagar,
+  };
+
+  const linkWhatsapp = criarLinkWhatsapp(
+    criarMensagemAgendamento({
+      agendamento: {
+        ...dadosAgendamento,
+        remarcadoEm: remarcando ? 'agora' : undefined,
+        remarcadoDeInicio: remarcando ? agendamentoOriginal?.inicio : undefined,
+      },
+      pet,
+      tutor,
+    })
+  );
+
+  const bloqueado = mutacao.isPending || horarioIndisponivel || !pet || (remarcando && !agendamentoOriginal);
+
+  function confirmar(evento) {
+    if (bloqueado) {
+      evento.preventDefault();
+      return;
+    }
 
     const aoSucesso = (resultado) => {
       setConcluido(true);
@@ -118,14 +148,17 @@ export function RevisarAgendamentoPage() {
     };
 
     if (remarcando) {
-      remarcar.mutate({ idAnterior: rascunho.remarcarDeId, dados }, { onSuccess: aoSucesso });
+      remarcar.mutate(
+        { idAnterior: rascunho.remarcarDeId, dados: dadosAgendamento },
+        { onSuccess: aoSucesso }
+      );
     } else {
-      criar.mutate(dados, { onSuccess: aoSucesso });
+      criar.mutate(dadosAgendamento, { onSuccess: aoSucesso });
     }
   }
 
   const mensagemErro =
-    mutacao.error?.message === 'Horário indisponível'
+    horarioIndisponivel || mutacao.error?.message === 'Horário indisponível'
       ? 'Esse horário acabou de ser ocupado. Volte e escolha outro.'
       : 'Não foi possível confirmar. Tente novamente.';
 
@@ -150,7 +183,7 @@ export function RevisarAgendamentoPage() {
 
           <div>
             <S.Titulo>{remarcando ? 'Revise o novo horário' : 'Revise e confirme'}</S.Titulo>
-            <S.Subtitulo>Confira todos os detalhes antes de finalizar.</S.Subtitulo>
+            <S.Subtitulo>Confira os detalhes antes de finalizar e enviar para o WhatsApp.</S.Subtitulo>
           </div>
 
           {(!pet || (remarcando && carregandoOriginal)) && <S.Aviso>Carregando...</S.Aviso>}
@@ -224,7 +257,9 @@ export function RevisarAgendamentoPage() {
                 </S.TotalLinha>
               </S.Cartao>
 
-              {mutacao.isError && <S.Erro role="alert">{mensagemErro}</S.Erro>}
+              {(mutacao.isError || horarioIndisponivel) && (
+                <S.Erro role="alert">{mensagemErro}</S.Erro>
+              )}
 
               <S.BarraFixa>
                 <S.BarraInterna>
@@ -233,7 +268,13 @@ export function RevisarAgendamentoPage() {
                     <S.ValorBarra>{formatarMoeda(valorAPagar)}</S.ValorBarra>
                   </S.ResumoBarra>
 
-                  <S.BotaoConfirmar type="button" disabled={mutacao.isPending} onClick={confirmar}>
+                  <S.BotaoConfirmar
+                    href={bloqueado ? undefined : linkWhatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-disabled={bloqueado}
+                    onClick={confirmar}
+                  >
                     {mutacao.isPending
                       ? 'Confirmando...'
                       : remarcando

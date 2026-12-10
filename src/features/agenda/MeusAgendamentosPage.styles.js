@@ -185,17 +185,93 @@ export const BotaoManter = styled.button`
   }
 `;
 
-export const BotaoConfirmarCancelamento = styled.button`
+export const BotaoConfirmarCancelamento = styled.a`
   ${({ theme }) => theme.tipografia.labelMd}
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 10px ${({ theme }) => theme.espacos.md};
   border-radius: ${({ theme }) => theme.raios.pilula};
   background: ${({ theme }) => theme.cores.erro};
   color: ${({ theme }) => theme.cores.sobreErro};
+  text-align: center;
   transition: opacity ${({ theme }) => theme.movimento.estado};
 
-  &:disabled {
+  &[aria-disabled='true'] {
     opacity: 0.6;
     cursor: not-allowed;
+    pointer-events: none;
+  }
+`;
+
+export const ModalResumo = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: ${({ theme }) => theme.espacos.md};
+  text-align: left;
+  border-radius: ${({ theme }) => theme.raios.xl};
+  background: ${({ theme }) => theme.cores.superficieBaixa};
+`;
+
+export const ModalResumoLinha = styled.div`
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.espacos.sm};
+`;
+
+export const ModalResumoRotulo = styled.span`
+  ${({ theme }) => theme.tipografia.bodySm}
+  color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
+  flex-shrink: 0;
+`;
+
+export const ModalResumoValor = styled.span`
+  ${({ theme }) => theme.tipografia.labelMd}
+  color: ${({ theme }) => theme.cores.sobreFundo};
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+`;
+
+export const BannerCancelado = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.espacos.sm};
+  padding: ${({ theme }) => theme.espacos.sm} ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.xl};
+  background: ${({ theme }) => theme.cores.sucessoContainer};
+  color: ${({ theme }) => theme.cores.sobreSucessoContainer};
+`;
+
+export const BannerTexto = styled.p`
+  ${({ theme }) => theme.tipografia.bodySm}
+`;
+
+export const BannerAcoes = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.espacos.md};
+`;
+
+export const BannerLink = styled.a`
+  ${({ theme }) => theme.tipografia.labelMd}
+  color: ${({ theme }) => theme.cores.sobreSucessoContainer};
+  text-decoration: underline;
+`;
+
+export const BannerFechar = styled.button`
+  ${({ theme }) => theme.tipografia.labelMd}
+  padding: 4px 8px;
+  border-radius: ${({ theme }) => theme.raios.pilula};
+  background: transparent;
+  color: ${({ theme }) => theme.cores.sobreSucessoContainer};
+
+  &:hover {
+    background: color-mix(in srgb, ${({ theme }) => theme.cores.sobreSucessoContainer} 10%, transparent);
   }
 `;

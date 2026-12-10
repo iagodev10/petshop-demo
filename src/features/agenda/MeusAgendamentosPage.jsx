@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { servicos } from '../../config/servicos';
+import { formatarDataHoraCurta } from '../../lib/formatarData';
+import { criarLinkWhatsapp, criarMensagemCancelamento } from '../../lib/whatsapp';
 import { usePets } from '../pets/usePets';
+import { useTutor } from '../pets/useTutor';
 import { AgendamentoCard } from './AgendamentoCard';
 import { useAgendamento } from './AgendamentoContext';
 import { useCancelarAgendamento } from './useCancelarAgendamento';
@@ -9,15 +13,26 @@ import * as S from './MeusAgendamentosPage.styles';
 
 const HORAS_LIMITE_GRATIS = 4;
 
+function rotuloServicos(ids = []) {
+  return (
+    ids
+      .map((id) => servicos.find((s) => s.id === id)?.nome)
+      .filter(Boolean)
+      .join(' + ') || 'Atendimento pet'
+  );
+}
+
 export function MeusAgendamentosPage() {
   const navigate = useNavigate();
   const { atualizar, limpar } = useAgendamento();
   const { data: agendamentos, isLoading, isError } = useMeusAgendamentos();
   const { data: pets } = usePets();
+  const { data: tutor } = useTutor();
   const cancelar = useCancelarAgendamento();
 
   const [aba, setAba] = useState('proximos');
   const [paraCancelar, setParaCancelar] = useState(null);
+  const [ultimoCancelado, setUltimoCancelado] = useState(null);
   const [agoraCancelamento, setAgoraCancelamento] = useState(0);
   const [agora] = useState(() => Date.now());
 
@@ -80,17 +95,39 @@ export function MeusAgendamentosPage() {
     setParaCancelar(agendamento);
   }
 
-  function confirmarCancelamento() {
-    if (!paraCancelar) return;
-    cancelar.mutate(paraCancelar.id, {
-      onSuccess: () => setParaCancelar(null),
-    });
-  }
-
   const horasRestantes = paraCancelar
     ? (new Date(paraCancelar.inicio).getTime() - agoraCancelamento) / (1000 * 60 * 60)
     : 0;
   const foraJanelaGratis = paraCancelar ? horasRestantes < HORAS_LIMITE_GRATIS : false;
+
+  const petParaCancelar = paraCancelar ? petsPorId[paraCancelar.petId] : null;
+  const linkWhatsappCancelamento = paraCancelar
+    ? criarLinkWhatsapp(
+        criarMensagemCancelamento({
+          agendamento: paraCancelar,
+          pet: petParaCancelar,
+          tutor,
+          foraJanelaGratis,
+        })
+      )
+    : '#';
+
+  function confirmarCancelamento(evento) {
+    if (!paraCancelar || cancelar.isPending) {
+      evento.preventDefault();
+      return;
+    }
+
+    const nomePet = petParaCancelar?.nome ?? 'seu pet';
+    const link = linkWhatsappCancelamento;
+
+    cancelar.mutate(paraCancelar.id, {
+      onSuccess: () => {
+        setParaCancelar(null);
+        setUltimoCancelado({ nomePet, linkWhatsapp: link });
+      },
+    });
+  }
 
   return (
     <S.Pagina>
@@ -107,6 +144,31 @@ export function MeusAgendamentosPage() {
           Novo agendamento
         </S.BotaoNovo>
       </S.Cabecalho>
+
+      {ultimoCancelado && (
+        <S.BannerCancelado role="status">
+          <S.BannerTexto>
+            Agendamento de <strong>{ultimoCancelado.nomePet}</strong> cancelado e enviado para o
+            WhatsApp.
+          </S.BannerTexto>
+          <S.BannerAcoes>
+            <S.BannerLink
+              href={ultimoCancelado.linkWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Reenviar no WhatsApp
+            </S.BannerLink>
+            <S.BannerFechar
+              type="button"
+              aria-label="Fechar aviso"
+              onClick={() => setUltimoCancelado(null)}
+            >
+              Fechar
+            </S.BannerFechar>
+          </S.BannerAcoes>
+        </S.BannerCancelado>
+      )}
 
       <S.Abas role="tablist" aria-label="Filtrar agendamentos">
         <S.Aba
@@ -149,6 +211,7 @@ export function MeusAgendamentosPage() {
                 key={agendamento.id}
                 agendamento={agendamento}
                 pet={petsPorId[agendamento.petId]}
+                tutor={tutor}
                 onRemarcar={remarcar}
                 onCancelar={abrirModalCancelamento}
               />
@@ -169,6 +232,7 @@ export function MeusAgendamentosPage() {
                 key={agendamento.id}
                 agendamento={agendamento}
                 pet={petsPorId[agendamento.petId]}
+                tutor={tutor}
                 historico
               />
             ))
@@ -187,6 +251,23 @@ export function MeusAgendamentosPage() {
         >
           <S.ModalCartao onClick={(e) => e.stopPropagation()}>
             <S.ModalTitulo id="titulo-cancelar">Cancelar agendamento?</S.ModalTitulo>
+
+            <S.ModalResumo>
+              <S.ModalResumoLinha>
+                <S.ModalResumoRotulo>Pet</S.ModalResumoRotulo>
+                <S.ModalResumoValor>{petParaCancelar?.nome ?? 'Pet'}</S.ModalResumoValor>
+              </S.ModalResumoLinha>
+              <S.ModalResumoLinha>
+                <S.ModalResumoRotulo>Serviços</S.ModalResumoRotulo>
+                <S.ModalResumoValor>{rotuloServicos(paraCancelar.servicos)}</S.ModalResumoValor>
+              </S.ModalResumoLinha>
+              <S.ModalResumoLinha>
+                <S.ModalResumoRotulo>Horário</S.ModalResumoRotulo>
+                <S.ModalResumoValor>
+                  {formatarDataHoraCurta(new Date(paraCancelar.inicio))}
+                </S.ModalResumoValor>
+              </S.ModalResumoLinha>
+            </S.ModalResumo>
 
             {foraJanelaGratis ? (
               <S.ModalAviso role="note">
@@ -216,8 +297,10 @@ export function MeusAgendamentosPage() {
                 Manter horário
               </S.BotaoManter>
               <S.BotaoConfirmarCancelamento
-                type="button"
-                disabled={cancelar.isPending}
+                href={cancelar.isPending ? undefined : linkWhatsappCancelamento}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={cancelar.isPending}
                 onClick={confirmarCancelamento}
               >
                 {cancelar.isPending ? 'Cancelando...' : 'Sim, cancelar'}

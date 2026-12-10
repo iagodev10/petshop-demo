@@ -245,28 +245,38 @@ export const ValorBarra = styled.p`
   font-variant-numeric: tabular-nums;
 `;
 
-export const BotaoConfirmar = styled.button`
+export const BotaoConfirmar = styled.a`
   ${({ theme }) => theme.tipografia.labelLg}
   width: 100%;
   padding: 14px ${({ theme }) => theme.espacos.xl};
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: ${({ theme }) => theme.espacos.sm};
   border: 0;
   border-radius: ${({ theme }) => theme.raios.pilula};
   background: ${({ theme }) => theme.cores.primaria};
   color: ${({ theme }) => theme.cores.sobrePrimaria};
-  transition: background ${({ theme }) => theme.movimento.estado};
+  transition: background ${({ theme }) => theme.movimento.estado},
+    opacity ${({ theme }) => theme.movimento.estado};
 
   ${({ theme }) => theme.media.md} {
     width: auto;
     flex-shrink: 0;
   }
 
-  &:hover:not(:disabled) {
+  &:hover {
     background: ${({ theme }) => theme.cores.primariaContainer};
   }
 
-  &:disabled {
+  &[aria-disabled='true'] {
     opacity: 0.5;
     cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .material-symbols-outlined {
+    font-size: 20px;
   }
 `;
 

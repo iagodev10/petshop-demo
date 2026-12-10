@@ -6,7 +6,9 @@ import { servicos } from '../../config/servicos';
 import { baixarEventoCalendario } from '../../lib/calendario';
 import { formatarDataHoraCurta } from '../../lib/formatarData';
 import { formatarMoeda } from '../../lib/formatarMoeda';
+import { criarLinkWhatsapp, criarMensagemAgendamento } from '../../lib/whatsapp';
 import { usePet } from '../pets/usePet';
+import { useTutor } from '../pets/useTutor';
 import { useAgendamentoPorId } from './useAgendamentoPorId';
 import * as S from './AgendamentoConfirmadoPage.styles';
 
@@ -23,6 +25,7 @@ export function AgendamentoConfirmadoPage() {
   const { id } = useParams();
   const { data: agendamento, isLoading, isError } = useAgendamentoPorId(id);
   const { data: pet, isLoading: carregandoPet } = usePet(agendamento?.petId);
+  const { data: tutor } = useTutor();
   const [adicionado, setAdicionado] = useState(false);
 
   if (isLoading || (agendamento && carregandoPet)) {
@@ -51,6 +54,10 @@ export function AgendamentoConfirmadoPage() {
 
   const nomePet = pet?.nome ?? 'seu pet';
   const resumoPet = pet ? `${pet.nome} (${rotulosPorte[pet.porte]})` : 'Pet não encontrado';
+  const remarcado = Boolean(agendamento.remarcadoEm);
+  const linkWhatsapp = criarLinkWhatsapp(
+    criarMensagemAgendamento({ agendamento, pet, tutor })
+  );
 
   function adicionarAoCalendario() {
     baixarEventoCalendario({
@@ -74,10 +81,12 @@ export function AgendamentoConfirmadoPage() {
 
         <S.Textos>
           <S.Titulo>
-            {agendamento.remarcadoEm ? 'Agendamento remarcado!' : 'Agendamento confirmado!'}
+            {remarcado ? 'Agendamento remarcado!' : 'Agendamento confirmado!'}
           </S.Titulo>
           <S.Descricao>
-            Enviamos os detalhes para o seu WhatsApp. Esperamos {nomePet} com carinho.
+            {remarcado
+              ? `O novo horário de ${nomePet} foi salvo e encaminhado para o WhatsApp da ${loja.nome}.`
+              : `Enviamos os detalhes para o WhatsApp da ${loja.nome}. Esperamos ${nomePet} com carinho.`}
           </S.Descricao>
         </S.Textos>
 
@@ -90,8 +99,14 @@ export function AgendamentoConfirmadoPage() {
             <S.Rotulo>Serviços</S.Rotulo>
             <S.Valor>{nomesServicos}</S.Valor>
           </S.Linha>
+          {remarcado && agendamento.remarcadoDeInicio && (
+            <S.Linha>
+              <S.Rotulo>Horário anterior</S.Rotulo>
+              <S.Valor>{formatarDataHoraCurta(new Date(agendamento.remarcadoDeInicio))}</S.Valor>
+            </S.Linha>
+          )}
           <S.Linha>
-            <S.Rotulo>Data e hora</S.Rotulo>
+            <S.Rotulo>{remarcado ? 'Novo horário' : 'Data e hora'}</S.Rotulo>
             <S.Valor>{formatarDataHoraCurta(new Date(agendamento.inicio))}</S.Valor>
           </S.Linha>
           <S.LinhaPagamento>
@@ -109,7 +124,16 @@ export function AgendamentoConfirmadoPage() {
             {adicionado ? 'Adicionado ao calendário ✓' : 'Adicionar ao calendário'}
           </S.BotaoCalendario>
           <S.BotaoPrincipal to="/">Voltar ao início</S.BotaoPrincipal>
-          <S.LinkAgendamentos to="/agendamentos">Ver meus agendamentos</S.LinkAgendamentos>
+          <S.LinksRodape>
+            <S.LinkAgendamentos to="/agendamentos">Ver meus agendamentos</S.LinkAgendamentos>
+            <S.LinkReenviarWhatsapp
+              href={linkWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Reenviar no WhatsApp
+            </S.LinkReenviarWhatsapp>
+          </S.LinksRodape>
         </S.Acoes>
       </S.Cartao>
     </S.Tela>
