@@ -1,7 +1,11 @@
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { servicos } from '../../config/servicos';
+import { useAgendamento } from '../agenda/AgendamentoContext';
 import * as S from './Servicos.styles';
 
 export function Servicos() {
+  const { atualizar, limpar } = useAgendamento();
+
   return (
     <S.Secao>
       <S.Cabecalho>
@@ -10,7 +14,7 @@ export function Servicos() {
           <S.Titulo>Cuidado sob medida</S.Titulo>
         </div>
 
-        <S.BotaoSeta to="/agenda" aria-label="Agendar serviço">
+        <S.BotaoSeta to="/agenda" aria-label="Agendar serviço" onClick={limpar}>
           <span className="material-symbols-outlined" aria-hidden="true">
             arrow_forward
           </span>
@@ -19,14 +23,31 @@ export function Servicos() {
 
       <S.Lista>
         {servicos.map((s) => (
-          <S.Cartao key={s.id} to="/agenda">
+          <S.Cartao
+            key={s.id}
+            to="/agenda"
+            onClick={() =>
+              atualizar({
+                petId: null,
+                servicos: [s.id],
+                data: null,
+                hora: null,
+                remarcarDeId: null,
+              })
+            }
+          >
             <S.MolduraFoto>
-              <S.Foto
+              <ImagemSegura
                 src={s.imagem}
                 alt={s.alt}
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
+                ComponenteImagem={S.Foto}
+                fallback={
+                  <S.FotoVazia>
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      {s.icone ?? 'pets'}
+                    </span>
+                  </S.FotoVazia>
+                }
               />
               <S.Preco>A partir de R$ {s.precoInicial}</S.Preco>
             </S.MolduraFoto>

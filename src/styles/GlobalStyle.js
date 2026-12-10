@@ -44,6 +44,11 @@ export const GlobalStyle = createGlobalStyle`
 
   /* Ícones: Material Symbols (mesmo ajuste usado no HTML do Stitch) */
   .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined', sans-serif;
+    font-weight: normal;
+    font-style: normal;
+    letter-spacing: normal;
+    text-transform: none;
     display: inline-block;
     width: 1em;
     height: 1em;
@@ -55,6 +60,9 @@ export const GlobalStyle = createGlobalStyle`
     vertical-align: middle;
     font-size: 24px;
     user-select: none;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'liga';
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   }
 
   /* Valores em R$, horários e contadores com números alinhados */

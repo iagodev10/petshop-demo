@@ -4,6 +4,11 @@ export const Coluna = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.espacos.lg};
+  padding-bottom: 128px;
+
+  ${({ theme }) => theme.media.md} {
+    padding-bottom: 104px;
+  }
 `;
 
 export const Titulo = styled.h1`
@@ -84,9 +89,51 @@ export const Aviso = styled.p`
 `;
 
 export const Rodape = styled.div`
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  padding: 0 ${({ theme }) => theme.espacos.md} calc(12px + env(safe-area-inset-bottom));
+  pointer-events: none;
+`;
+
+export const BarraInterna = styled.div`
+  pointer-events: auto;
+  max-width: ${({ theme }) => theme.larguraFoco};
+  margin: 0 auto;
   display: flex;
-  justify-content: flex-end;
-  padding-top: ${({ theme }) => theme.espacos.md};
+  flex-direction: column;
+  gap: ${({ theme }) => theme.espacos.sm};
+  padding: ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.xxl};
+  background: ${({ theme }) => theme.cores.superficieMaisBaixa};
+  border: 1px solid
+    color-mix(in srgb, ${({ theme }) => theme.cores.contornoSuave} 50%, transparent);
+  box-shadow: ${({ theme }) => theme.sombras.lg};
+
+  ${({ theme }) => theme.media.md} {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: ${({ theme }) => theme.espacos.md} ${({ theme }) => theme.espacos.lg};
+  }
+`;
+
+export const ResumoBarra = styled.div`
+  min-width: 0;
+`;
+
+export const RotuloBarra = styled.p`
+  ${({ theme }) => theme.tipografia.bodySm}
+  color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
+`;
+
+export const ValorBarra = styled.p`
+  ${({ theme }) => theme.tipografia.titleMd}
+  color: ${({ theme }) => theme.cores.sobreFundo};
+  text-transform: capitalize;
+  font-variant-numeric: tabular-nums;
 `;
 
 export const BotaoContinuar = styled.button`

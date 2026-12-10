@@ -1,4 +1,8 @@
+import { planos } from '../../config/planos';
+import { formatarMoeda } from '../../lib/formatarMoeda';
 import * as S from './PlanosResumo.styles';
+
+const maiorEconomia = Math.max(...planos.map((p) => p.economia ?? 0));
 
 export function PlanosResumo() {
   return (
@@ -6,8 +10,9 @@ export function PlanosResumo() {
       <S.Conteudo>
         <S.LinhaEtiqueta>
           <S.Etiqueta>02 — Planos mensais</S.Etiqueta>
-          {/* Texto fixo por enquanto: virá dos planos em config/planos.js */}
-          <S.Selo>Economize até R$ 120/mês</S.Selo>
+          <S.Selo>
+            Economize até {formatarMoeda(maiorEconomia, { centavos: false })}/mês
+          </S.Selo>
         </S.LinhaEtiqueta>
 
         <S.Titulo>Seu pet sempre cheiroso, sem sustos no orçamento.</S.Titulo>

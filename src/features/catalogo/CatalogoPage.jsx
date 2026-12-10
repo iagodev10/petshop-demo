@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { formatarMoeda } from '../../lib/formatarMoeda';
 import { usePedido } from './PedidoContext';
 import { useProdutos } from './useProdutos';
@@ -15,11 +16,19 @@ const categorias = [
 
 export function CatalogoPage() {
   const { data: produtos, isLoading, isError } = useProdutos();
-  const { adicionar } = usePedido();
+  const { itens, totalItens, adicionar } = usePedido();
 
   const [categoria, setCategoria] = useState('todos');
   const [busca, setBusca] = useState('');
   const [recenteId, setRecenteId] = useState(null);
+
+  const subtotal = useMemo(() => {
+    const mapa = new Map((produtos ?? []).map((p) => [p.id, p]));
+    return itens.reduce((soma, item) => {
+      const produto = mapa.get(item.produtoId);
+      return soma + (produto ? produto.preco * item.quantidade : 0);
+    }, 0);
+  }, [itens, produtos]);
 
   const filtrados = useMemo(() => {
     const termo = busca.trim().toLowerCase();
@@ -39,7 +48,7 @@ export function CatalogoPage() {
   }
 
   return (
-    <S.Pagina>
+    <S.Pagina $comBarra={totalItens > 0}>
       <S.Cabecalho>
         <div>
           <S.Titulo>Catálogo petshop</S.Titulo>
@@ -92,15 +101,18 @@ export function CatalogoPage() {
               <S.Cartao key={produto.id}>
                 <div>
                   <S.LinkImagem to={`/catalogo/${produto.id}`}>
-                    {produto.imagem ? (
-                      <S.Foto src={produto.imagem} alt={produto.alt} />
-                    ) : (
-                      <S.FotoVazia>
-                        <span className="material-symbols-outlined" aria-hidden="true">
-                          {produto.icone ?? 'shopping_bag'}
-                        </span>
-                      </S.FotoVazia>
-                    )}
+                    <ImagemSegura
+                      src={produto.imagem}
+                      alt={produto.alt}
+                      ComponenteImagem={S.Foto}
+                      fallback={
+                        <S.FotoVazia>
+                          <span className="material-symbols-outlined" aria-hidden="true">
+                            {produto.icone ?? 'shopping_bag'}
+                          </span>
+                        </S.FotoVazia>
+                      }
+                    />
                   </S.LinkImagem>
 
                   <S.SeloCategoria>{produto.categoriaLabel}</S.SeloCategoria>
@@ -121,6 +133,32 @@ export function CatalogoPage() {
             );
           })}
         </S.Grade>
+      )}
+      {totalItens > 0 && (
+        <S.BarraPedidoWrapper>
+          <S.BarraPedido>
+            <S.BarraInfo>
+              <S.BarraIcone>
+                <span className="material-symbols-outlined" aria-hidden="true">
+                  shopping_bag
+                </span>
+              </S.BarraIcone>
+              <div>
+                <S.BarraQtd>
+                  {totalItens} {totalItens === 1 ? 'item no pedido' : 'itens no pedido'}
+                </S.BarraQtd>
+                <S.BarraTotal>Subtotal: {formatarMoeda(subtotal)}</S.BarraTotal>
+              </div>
+            </S.BarraInfo>
+
+            <S.BotaoVerPedido to="/pedido">
+              Ver pedido
+              <span className="material-symbols-outlined" aria-hidden="true">
+                arrow_forward
+              </span>
+            </S.BotaoVerPedido>
+          </S.BarraPedido>
+        </S.BarraPedidoWrapper>
       )}
     </S.Pagina>
   );

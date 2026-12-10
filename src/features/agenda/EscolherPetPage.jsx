@@ -27,7 +27,8 @@ export function EscolherPetPage() {
   }, [petDoLink, pets, atualizar, setSearchParams]);
 
   // Só vale como escolhido se o pet ainda existir na lista
-  const petId = pets?.some((p) => p.id === rascunho.petId) ? rascunho.petId : null;
+  const petSelecionado = pets?.find((p) => p.id === rascunho.petId) ?? null;
+  const petId = petSelecionado?.id ?? null;
 
   return (
     <>
@@ -77,16 +78,27 @@ export function EscolherPetPage() {
           )}
 
           <S.Rodape>
-            <S.BotaoContinuar
-              type="button"
-              disabled={!petId}
-              onClick={() => navigate('/agenda/servicos')}
-            >
-              Continuar para serviços
-              <span className="material-symbols-outlined" aria-hidden="true">
-                arrow_forward
-              </span>
-            </S.BotaoContinuar>
+            <S.BarraInterna>
+              <S.ResumoBarra>
+                <S.RotuloBarra>Passo 1 de 4</S.RotuloBarra>
+                <S.ValorBarra>
+                  {petSelecionado
+                    ? `Pet escolhido: ${petSelecionado.nome}`
+                    : 'Selecione um pet acima'}
+                </S.ValorBarra>
+              </S.ResumoBarra>
+
+              <S.BotaoContinuar
+                type="button"
+                disabled={!petId}
+                onClick={() => navigate('/agenda/servicos')}
+              >
+                Continuar para serviços
+                <span className="material-symbols-outlined" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </S.BotaoContinuar>
+            </S.BarraInterna>
           </S.Rodape>
         </S.Coluna>
       </Conteudo>

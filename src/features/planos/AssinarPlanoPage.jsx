@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CabecalhoFoco } from '../../components/layout/CabecalhoFoco';
 import { Conteudo } from '../../components/layout/LayoutFoco.styles';
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { buscarPlanoPorId, obterValoresPlano, planos } from '../../config/planos';
 import { rotulosPorte } from '../../config/portes';
 import { formatarMoeda } from '../../lib/formatarMoeda';
@@ -84,15 +85,18 @@ export function AssinarPlanoPage() {
                         $selecionado={selecionado}
                         onClick={() => setPetIdEscolhido(pet.id)}
                       >
-                        {pet.foto ? (
-                          <S.FotoPet src={pet.foto} alt={pet.nome} />
-                        ) : (
-                          <S.FotoPetVazia>
-                            <span className="material-symbols-outlined" aria-hidden="true">
-                              pets
-                            </span>
-                          </S.FotoPetVazia>
-                        )}
+                        <ImagemSegura
+                          src={pet.foto}
+                          alt={pet.nome}
+                          ComponenteImagem={S.FotoPet}
+                          fallback={
+                            <S.FotoPetVazia>
+                              <span className="material-symbols-outlined" aria-hidden="true">
+                                pets
+                              </span>
+                            </S.FotoPetVazia>
+                          }
+                        />
                         <div>
                           <S.NomePet>{pet.nome}</S.NomePet>
                           <S.PortePet>{rotulosPorte[pet.porte]}</S.PortePet>

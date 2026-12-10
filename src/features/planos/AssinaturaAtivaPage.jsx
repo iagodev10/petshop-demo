@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { CabecalhoFoco } from '../../components/layout/CabecalhoFoco';
 import { Conteudo } from '../../components/layout/LayoutFoco.styles';
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { buscarPlanoPorId } from '../../config/planos';
 import { rotulosPorte } from '../../config/portes';
 import { formatarDataCurta } from '../../lib/formatarData';
@@ -112,15 +113,18 @@ export function AssinaturaAtivaPage() {
           <S.Cartao>
             <S.TopoPet>
               <S.PetEsquerda>
-                {pet?.foto ? (
-                  <S.Foto src={pet.foto} alt={pet.nome} />
-                ) : (
-                  <S.FotoVazia>
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      pets
-                    </span>
-                  </S.FotoVazia>
-                )}
+                <ImagemSegura
+                  src={pet?.foto}
+                  alt={pet?.nome ?? 'Pet'}
+                  ComponenteImagem={S.Foto}
+                  fallback={
+                    <S.FotoVazia>
+                      <span className="material-symbols-outlined" aria-hidden="true">
+                        pets
+                      </span>
+                    </S.FotoVazia>
+                  }
+                />
 
                 <div>
                   <S.NomePet>{pet?.nome ?? 'Pet'}</S.NomePet>

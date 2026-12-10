@@ -2,19 +2,13 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 const CHAVE = 'petshop:pedido-em-andamento';
 
-// Carrinho inicial da demo para o usuário ver itens prontos ao abrir /pedido
-const itensIniciais = [
-  { produtoId: 'p1', quantidade: 1 },
-  { produtoId: 'p2', quantidade: 1 },
-];
-
-const estadoVazio = { itens: itensIniciais, ultimoPedido: null };
+const estadoVazio = { itens: [], ultimoPedido: null };
 
 const Contexto = createContext(null);
 
 function lerEstadoSalvo() {
   try {
-    const salvo = JSON.parse(sessionStorage.getItem(CHAVE));
+    const salvo = JSON.parse(localStorage.getItem(CHAVE));
     if (!salvo || !Array.isArray(salvo.itens)) return estadoVazio;
     return { itens: salvo.itens, ultimoPedido: salvo.ultimoPedido ?? null };
   } catch {
@@ -26,7 +20,11 @@ export function PedidoProvider({ children }) {
   const [estado, setEstado] = useState(lerEstadoSalvo);
 
   useEffect(() => {
-    sessionStorage.setItem(CHAVE, JSON.stringify(estado));
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(estado));
+    } catch {
+      // Ignora falha de escrita em modo privado
+    }
   }, [estado]);
 
   const adicionar = useCallback((produtoId, quantidade = 1) => {
@@ -63,8 +61,13 @@ export function PedidoProvider({ children }) {
     }));
   }, []);
 
+  // Salva o resumo para a prévia no WhatsApp sem esvaziar o carrinho antes do envio real
   const finalizarPedido = useCallback((resumo) => {
-    setEstado({ itens: [], ultimoPedido: resumo });
+    setEstado((atual) => ({ ...atual, ultimoPedido: resumo }));
+  }, []);
+
+  const limparCarrinho = useCallback(() => {
+    setEstado((atual) => ({ ...atual, itens: [] }));
   }, []);
 
   const totalItens = useMemo(
@@ -82,6 +85,7 @@ export function PedidoProvider({ children }) {
         alterarQuantidade,
         remover,
         finalizarPedido,
+        limparCarrinho,
       }}
     >
       {children}

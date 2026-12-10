@@ -31,6 +31,22 @@ export const Foto = styled.img`
   background: ${({ theme }) => theme.cores.superficieMedia};
 `;
 
+export const FotoVazia = styled.div`
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: ${({ theme }) => theme.raios.lg};
+  background: ${({ theme }) => theme.cores.superficieMedia};
+  color: ${({ theme }) => theme.cores.primaria};
+
+  .material-symbols-outlined {
+    font-size: 24px;
+  }
+`;
+
 export const Textos = styled.div`
   min-width: 0;
 `;

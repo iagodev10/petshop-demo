@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { parse } from 'date-fns';
 import { CabecalhoFoco } from '../../components/layout/CabecalhoFoco';
 import { Conteudo } from '../../components/layout/LayoutFoco.styles';
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { ProgressoPassos } from '../../components/ui/ProgressoPassos';
 import { buscarPlanoPorId } from '../../config/planos';
 import { rotulosPorte, siglasPorte } from '../../config/portes';
@@ -158,15 +159,18 @@ export function RevisarAgendamentoPage() {
             <>
               <S.Cartao>
                 <S.PetLinha>
-                  {pet.foto ? (
-                    <S.Foto src={pet.foto} alt={pet.nome} />
-                  ) : (
-                    <S.FotoVazia>
-                      <span className="material-symbols-outlined" aria-hidden="true">
-                        pets
-                      </span>
-                    </S.FotoVazia>
-                  )}
+                  <ImagemSegura
+                    src={pet.foto}
+                    alt={pet.nome}
+                    ComponenteImagem={S.Foto}
+                    fallback={
+                      <S.FotoVazia>
+                        <span className="material-symbols-outlined" aria-hidden="true">
+                          pets
+                        </span>
+                      </S.FotoVazia>
+                    }
+                  />
                   <div>
                     <S.NomePet>{pet.nome}</S.NomePet>
                     <S.RacaPet>
@@ -222,13 +226,22 @@ export function RevisarAgendamentoPage() {
 
               {mutacao.isError && <S.Erro role="alert">{mensagemErro}</S.Erro>}
 
-              <S.BotaoConfirmar type="button" disabled={mutacao.isPending} onClick={confirmar}>
-                {mutacao.isPending
-                  ? 'Confirmando...'
-                  : remarcando
-                    ? 'Confirmar remarcação'
-                    : 'Confirmar agendamento'}
-              </S.BotaoConfirmar>
+              <S.BarraFixa>
+                <S.BarraInterna>
+                  <S.ResumoBarra>
+                    <S.RotuloBarra>Total a pagar na loja</S.RotuloBarra>
+                    <S.ValorBarra>{formatarMoeda(valorAPagar)}</S.ValorBarra>
+                  </S.ResumoBarra>
+
+                  <S.BotaoConfirmar type="button" disabled={mutacao.isPending} onClick={confirmar}>
+                    {mutacao.isPending
+                      ? 'Confirmando...'
+                      : remarcando
+                        ? 'Confirmar remarcação'
+                        : 'Confirmar agendamento'}
+                  </S.BotaoConfirmar>
+                </S.BarraInterna>
+              </S.BarraFixa>
             </>
           )}
         </S.Coluna>

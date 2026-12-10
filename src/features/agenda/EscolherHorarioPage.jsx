@@ -124,16 +124,29 @@ export function EscolherHorarioPage() {
           )}
 
           <S.Rodape>
-            <S.BotaoContinuar
-              type="button"
-              disabled={!dia || !hora}
-              onClick={() => navigate('/agenda/revisao')}
-            >
-              Revisar agendamento
-              <span className="material-symbols-outlined" aria-hidden="true">
-                arrow_forward
-              </span>
-            </S.BotaoContinuar>
+            <S.BarraInterna>
+              <S.ResumoBarra>
+                <S.RotuloBarra>Passo 3 de 4</S.RotuloBarra>
+                <S.ValorBarra>
+                  {dia && hora
+                    ? `${format(dia, 'EEE, dd/MM', { locale: ptBR })} às ${hora}`
+                    : dia
+                      ? `${format(dia, 'EEE, dd/MM', { locale: ptBR })} • escolha o horário`
+                      : 'Escolha um dia e horário'}
+                </S.ValorBarra>
+              </S.ResumoBarra>
+
+              <S.BotaoContinuar
+                type="button"
+                disabled={!dia || !hora}
+                onClick={() => navigate('/agenda/revisao')}
+              >
+                Revisar agendamento
+                <span className="material-symbols-outlined" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </S.BotaoContinuar>
+            </S.BarraInterna>
           </S.Rodape>
         </S.Coluna>
       </Conteudo>

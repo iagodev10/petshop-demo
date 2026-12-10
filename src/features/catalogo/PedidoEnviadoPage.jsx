@@ -4,7 +4,7 @@ import { usePedido } from './PedidoContext';
 import * as S from './PedidoEnviadoPage.styles';
 
 export function PedidoEnviadoPage() {
-  const { ultimoPedido } = usePedido();
+  const { ultimoPedido, limparCarrinho } = usePedido();
 
   if (!ultimoPedido) {
     return (
@@ -56,6 +56,7 @@ export function PedidoEnviadoPage() {
             href={ultimoPedido.linkWhatsapp}
             target="_blank"
             rel="noreferrer"
+            onClick={limparCarrinho}
           >
             <span className="material-symbols-outlined" aria-hidden="true">
               chat

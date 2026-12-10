@@ -85,6 +85,19 @@ export const Foto = styled.img`
   transition: transform ${({ theme }) => theme.movimento.entrada};
 `;
 
+export const FotoVazia = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: ${({ theme }) => theme.cores.primaria};
+
+  .material-symbols-outlined {
+    font-size: 40px;
+  }
+`;
+
 export const Preco = styled.span`
   ${({ theme }) => theme.tipografia.labelSm}
   position: absolute;

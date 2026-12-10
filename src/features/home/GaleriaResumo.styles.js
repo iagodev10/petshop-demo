@@ -20,3 +20,16 @@ export const Foto = styled.img`
   height: 100%;
   object-fit: cover;
 `;
+
+export const FotoVazia = styled.div`
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: ${({ theme }) => theme.cores.primaria};
+
+  .material-symbols-outlined {
+    font-size: 28px;
+  }
+`;

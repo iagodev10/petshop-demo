@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CabecalhoFoco } from '../../components/layout/CabecalhoFoco';
 import { Conteudo } from '../../components/layout/LayoutFoco.styles';
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { loja } from '../../config/loja';
 import { buscarPlanoPorId } from '../../config/planos';
 import { formatarMoeda } from '../../lib/formatarMoeda';
@@ -113,15 +114,18 @@ export function MeuPedidoPage() {
                 {itensDetalhados.map((item) => (
                   <S.ItemCartao key={item.id}>
                     <S.InfoItem>
-                      {item.imagem ? (
-                        <S.Foto src={item.imagem} alt={item.alt} />
-                      ) : (
-                        <S.FotoVazia>
-                          <span className="material-symbols-outlined" aria-hidden="true">
-                            {item.icone ?? 'shopping_bag'}
-                          </span>
-                        </S.FotoVazia>
-                      )}
+                      <ImagemSegura
+                        src={item.imagem}
+                        alt={item.alt}
+                        ComponenteImagem={S.Foto}
+                        fallback={
+                          <S.FotoVazia>
+                            <span className="material-symbols-outlined" aria-hidden="true">
+                              {item.icone ?? 'shopping_bag'}
+                            </span>
+                          </S.FotoVazia>
+                        }
+                      />
                       <div>
                         <S.NomeItem>
                           <Link to={`/catalogo/${item.id}`}>{item.nome}</Link>
@@ -181,6 +185,7 @@ export function MeuPedidoPage() {
                   </span>
                   Pedir no WhatsApp
                 </S.BotaoWhatsapp>
+                <S.BotaoContinuar to="/catalogo">Continuar comprando</S.BotaoContinuar>
               </S.CartaoResumo>
             </>
           )}

@@ -9,7 +9,7 @@ const Contexto = createContext(null);
 
 function lerRascunhoSalvo() {
   try {
-    return { ...vazio, ...JSON.parse(sessionStorage.getItem(CHAVE)) };
+    return { ...vazio, ...JSON.parse(localStorage.getItem(CHAVE)) };
   } catch {
     return vazio;
   }
@@ -18,9 +18,13 @@ function lerRascunhoSalvo() {
 export function AgendamentoProvider({ children }) {
   const [rascunho, setRascunho] = useState(lerRascunhoSalvo);
 
-  // Toda vez que o rascunho muda, guarda no sessionStorage
+  // Toda vez que o rascunho muda, guarda no localStorage
   useEffect(() => {
-    sessionStorage.setItem(CHAVE, JSON.stringify(rascunho));
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(rascunho));
+    } catch {
+      // ignora erro de quota/acesso ao localStorage
+    }
   }, [rascunho]);
 
   // atualizar({ petId: 'pet-1' }) muda só esse campo e mantém os outros

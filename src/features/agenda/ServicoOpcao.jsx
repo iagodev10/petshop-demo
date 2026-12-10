@@ -14,21 +14,35 @@ export function ServicoOpcao({ servico, porte, selecionado, onAlternar }) {
 
   return (
     <S.Cartao $ativo={selecionado}>
+      <S.CaixaOculta
+        type="checkbox"
+        checked={selecionado}
+        onChange={() => onAlternar(servico.id)}
+      />
+
       <S.Esquerda>
-        <S.Caixa
-          type="checkbox"
-          checked={selecionado}
-          onChange={() => onAlternar(servico.id)}
-        />
-        <div>
+        <S.IconeServico $ativo={selecionado}>
+          <span className="material-symbols-outlined" aria-hidden="true">
+            {servico.icone ?? 'pets'}
+          </span>
+        </S.IconeServico>
+
+        <S.Textos>
           <S.Nome>{servico.nomeAgenda}</S.Nome>
           <S.Descricao>{servico.descricaoAgenda}</S.Descricao>
           <S.Tabela>{tabela}</S.Tabela>
-        </div>
+        </S.Textos>
       </S.Esquerda>
 
-      {/* O preço grande é o do porte do pet escolhido */}
-      <S.Preco>{formatarMoeda(calcularPreco(servico.id, porte), inteiro)}</S.Preco>
+      <S.Direita>
+        {/* O preço grande é o do porte do pet escolhido */}
+        <S.Preco>{formatarMoeda(calcularPreco(servico.id, porte), inteiro)}</S.Preco>
+        <S.Marca $ativo={selecionado}>
+          <span className="material-symbols-outlined" aria-hidden="true">
+            {selecionado ? 'check_box' : 'check_box_outline_blank'}
+          </span>
+        </S.Marca>
+      </S.Direita>
     </S.Cartao>
   );
 }

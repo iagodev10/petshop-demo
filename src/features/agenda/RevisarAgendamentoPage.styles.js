@@ -4,6 +4,11 @@ export const Coluna = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.espacos.lg};
+  padding-bottom: 136px;
+
+  ${({ theme }) => theme.media.md} {
+    padding-bottom: 108px;
+  }
 `;
 
 export const Titulo = styled.h1`
@@ -192,15 +197,68 @@ export const TotalValor = styled.span`
   color: ${({ theme }) => theme.cores.primaria};
 `;
 
+export const BarraFixa = styled.div`
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  padding: 0 ${({ theme }) => theme.espacos.md} calc(12px + env(safe-area-inset-bottom));
+  pointer-events: none;
+`;
+
+export const BarraInterna = styled.div`
+  pointer-events: auto;
+  max-width: ${({ theme }) => theme.larguraFoco};
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.espacos.sm};
+  padding: ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.xxl};
+  background: ${({ theme }) => theme.cores.superficieMaisBaixa};
+  border: 1px solid
+    color-mix(in srgb, ${({ theme }) => theme.cores.contornoSuave} 50%, transparent);
+  box-shadow: ${({ theme }) => theme.sombras.lg};
+
+  ${({ theme }) => theme.media.md} {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: ${({ theme }) => theme.espacos.md};
+    padding: ${({ theme }) => theme.espacos.md} ${({ theme }) => theme.espacos.lg};
+  }
+`;
+
+export const ResumoBarra = styled.div`
+  min-width: 0;
+`;
+
+export const RotuloBarra = styled.p`
+  ${({ theme }) => theme.tipografia.bodySm}
+  color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
+`;
+
+export const ValorBarra = styled.p`
+  ${({ theme }) => theme.tipografia.headlineSm}
+  color: ${({ theme }) => theme.cores.primaria};
+  font-variant-numeric: tabular-nums;
+`;
+
 export const BotaoConfirmar = styled.button`
   ${({ theme }) => theme.tipografia.labelLg}
   width: 100%;
-  padding: 16px ${({ theme }) => theme.espacos.xl};
+  padding: 14px ${({ theme }) => theme.espacos.xl};
   border: 0;
   border-radius: ${({ theme }) => theme.raios.pilula};
   background: ${({ theme }) => theme.cores.primaria};
   color: ${({ theme }) => theme.cores.sobrePrimaria};
   transition: background ${({ theme }) => theme.movimento.estado};
+
+  ${({ theme }) => theme.media.md} {
+    width: auto;
+    flex-shrink: 0;
+  }
 
   &:hover:not(:disabled) {
     background: ${({ theme }) => theme.cores.primariaContainer};

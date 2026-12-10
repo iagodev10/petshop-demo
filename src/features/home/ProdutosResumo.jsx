@@ -1,3 +1,4 @@
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { produtos } from '../../services/mock/dados/produtos';
 import { formatarMoeda } from '../../lib/formatarMoeda';
 import * as C from './ResumoCard.styles';
@@ -20,13 +21,18 @@ export function ProdutosResumo() {
 
       <S.Grade>
         {produtos.slice(0, 2).map((p) => (
-          <S.Item key={p.id} to="/catalogo">
-            <S.Foto
+          <S.Item key={p.id} to={`/catalogo/${p.id}`}>
+            <ImagemSegura
               src={p.imagem}
               alt={p.alt}
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
+              ComponenteImagem={S.Foto}
+              fallback={
+                <S.FotoVazia>
+                  <span className="material-symbols-outlined" aria-hidden="true">
+                    {p.icone ?? 'shopping_bag'}
+                  </span>
+                </S.FotoVazia>
+              }
             />
             <S.Textos>
               <S.Nome>{p.nome}</S.Nome>

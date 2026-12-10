@@ -1,3 +1,4 @@
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { servicos } from '../../config/servicos';
 import { formatarDataCurta, formatarDataDiaHora } from '../../lib/formatarData';
 import { formatarMoeda } from '../../lib/formatarMoeda';
@@ -36,14 +37,20 @@ export function AgendamentoCard({
   const data = new Date(agendamento.inicio);
   const pagamento = textoPagamento(agendamento);
 
-  const avatar = pet?.foto ? (
-    <S.Foto src={pet.foto} alt={nomePet} $compacta={historico} />
-  ) : (
-    <S.FotoVazia $compacta={historico}>
-      <span className="material-symbols-outlined" aria-hidden="true">
-        pets
-      </span>
-    </S.FotoVazia>
+  const avatar = (
+    <ImagemSegura
+      src={pet?.foto}
+      alt={nomePet}
+      ComponenteImagem={S.Foto}
+      $compacta={historico}
+      fallback={
+        <S.FotoVazia $compacta={historico}>
+          <span className="material-symbols-outlined" aria-hidden="true">
+            pets
+          </span>
+        </S.FotoVazia>
+      }
+    />
   );
 
   if (historico) {

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { formatarMoeda } from '../../lib/formatarMoeda';
 import { usePedido } from './PedidoContext';
 import { useProduto } from './useProduto';
@@ -50,28 +51,35 @@ export function DetalheProdutoPage() {
         )}
 
         {produto && (
-          <S.Cartao>
-            <S.CaixaFoto>
-              {produto.imagem ? (
-                <S.Foto src={produto.imagem} alt={produto.alt} />
-              ) : (
-                <S.FotoVazia>
-                  <span className="material-symbols-outlined" aria-hidden="true">
-                    {produto.icone ?? 'shopping_bag'}
-                  </span>
-                </S.FotoVazia>
-              )}
-            </S.CaixaFoto>
+          <>
+            <S.Cartao>
+              <S.CaixaFoto>
+                <ImagemSegura
+                  src={produto.imagem}
+                  alt={produto.alt}
+                  ComponenteImagem={S.Foto}
+                  fallback={
+                    <S.FotoVazia>
+                      <span className="material-symbols-outlined" aria-hidden="true">
+                        {produto.icone ?? 'shopping_bag'}
+                      </span>
+                    </S.FotoVazia>
+                  }
+                />
+              </S.CaixaFoto>
 
-            <S.Detalhes>
-              <S.Selo>
-                {produto.categoriaLabel} • {produto.tamanho}
-              </S.Selo>
-              <S.Titulo>{produto.nome}</S.Titulo>
-              <S.Preco>{formatarMoeda(produto.preco)}</S.Preco>
-              <S.Descricao>{produto.descricao}</S.Descricao>
+              <S.Detalhes>
+                <S.Selo>
+                  {produto.categoriaLabel} • {produto.tamanho}
+                </S.Selo>
+                <S.Titulo>{produto.nome}</S.Titulo>
+                <S.Preco>{formatarMoeda(produto.preco)}</S.Preco>
+                <S.Descricao>{produto.descricao}</S.Descricao>
+              </S.Detalhes>
+            </S.Cartao>
 
-              <S.LinhaAcoes>
+            <S.BarraFixa>
+              <S.BarraInterna>
                 <S.ControleQuantidade>
                   <S.BotaoQtd
                     type="button"
@@ -90,12 +98,17 @@ export function DetalheProdutoPage() {
                   </S.BotaoQtd>
                 </S.ControleQuantidade>
 
-                <S.BotaoAdicionar type="button" onClick={adicionarEIrAoPedido}>
-                  Adicionar ao pedido
-                </S.BotaoAdicionar>
-              </S.LinhaAcoes>
-            </S.Detalhes>
-          </S.Cartao>
+                <S.BotoesBarra>
+                  <S.BotaoAdicionar type="button" onClick={adicionarEIrAoPedido}>
+                    Adicionar ao pedido • {formatarMoeda(produto.preco * quantidade)}
+                  </S.BotaoAdicionar>
+                  {totalItens > 0 && (
+                    <S.BotaoVerPedido to="/pedido">Ver ({totalItens})</S.BotaoVerPedido>
+                  )}
+                </S.BotoesBarra>
+              </S.BarraInterna>
+            </S.BarraFixa>
+          </>
         )}
       </S.Conteudo>
     </>

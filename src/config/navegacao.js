@@ -50,6 +50,7 @@ export const linksMenuRapido = [
 
 // Atalhos do rodapé
 export const linksRodape = [
+  { to: '/agendamentos', label: 'Meus agendamentos' },
   { to: '/pets', label: 'Meus pets' },
   { to: '/lembretes', label: 'Lembretes de banho' },
 ];

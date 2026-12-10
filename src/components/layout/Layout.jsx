@@ -367,17 +367,23 @@ export function Layout() {
             <BotaoLembretes
               to={acoesHeader.lembretes.to}
               aria-label={acoesHeader.lembretes.label}
+              title={acoesHeader.lembretes.label}
             >
               <Icone nome={acoesHeader.lembretes.icone} />
             </BotaoLembretes>
 
-            <BotaoLink to={acoesHeader.conta.to} aria-label={acoesHeader.conta.label}>
+            <BotaoLink
+              to={acoesHeader.conta.to}
+              aria-label={acoesHeader.conta.label}
+              title="Meus agendamentos e conta"
+            >
               <Icone nome={acoesHeader.conta.icone} />
             </BotaoLink>
 
             <BotaoLink
               to={acoesHeader.pedido.to}
               aria-label={`${acoesHeader.pedido.label} com ${totalItens} itens`}
+              title={acoesHeader.pedido.label}
             >
               <Icone nome={acoesHeader.pedido.icone} />
               {totalItens > 0 && <Contador>{totalItens}</Contador>}

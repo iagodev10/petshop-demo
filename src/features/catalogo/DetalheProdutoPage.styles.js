@@ -68,7 +68,11 @@ export const Conteudo = styled.main`
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: ${({ theme }) => theme.espacos.lg} ${({ theme }) => theme.espacos.md} 0;
+  padding: ${({ theme }) => theme.espacos.lg} ${({ theme }) => theme.espacos.md} 128px;
+
+  ${({ theme }) => theme.media.md} {
+    padding-bottom: 108px;
+  }
 `;
 
 export const Cartao = styled.section`
@@ -150,12 +154,35 @@ export const Descricao = styled.p`
   color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
 `;
 
-export const LinhaAcoes = styled.div`
+export const BarraFixa = styled.div`
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  padding: 0 ${({ theme }) => theme.espacos.md} calc(12px + env(safe-area-inset-bottom));
+  pointer-events: none;
+`;
+
+export const BarraInterna = styled.div`
+  pointer-events: auto;
+  max-width: 960px;
+  margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: ${({ theme }) => theme.espacos.md};
-  padding-top: ${({ theme }) => theme.espacos.sm};
+  justify-content: space-between;
+  gap: ${({ theme }) => theme.espacos.sm};
+  padding: ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.xxl};
+  background: ${({ theme }) => theme.cores.superficieMaisBaixa};
+  border: 1px solid
+    color-mix(in srgb, ${({ theme }) => theme.cores.contornoSuave} 50%, transparent);
+  box-shadow: ${({ theme }) => theme.sombras.lg};
+
+  ${({ theme }) => theme.media.md} {
+    padding: ${({ theme }) => theme.espacos.md} ${({ theme }) => theme.espacos.lg};
+  }
 `;
 
 export const ControleQuantidade = styled.div`
@@ -190,18 +217,46 @@ export const ValorQtd = styled.span`
   font-variant-numeric: tabular-nums;
 `;
 
+export const BotoesBarra = styled.div`
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: ${({ theme }) => theme.espacos.sm};
+  min-width: 200px;
+`;
+
 export const BotaoAdicionar = styled.button`
   ${({ theme }) => theme.tipografia.labelLg}
   flex: 1;
-  min-width: 180px;
   padding: 14px ${({ theme }) => theme.espacos.lg};
   border-radius: ${({ theme }) => theme.raios.pilula};
   background: ${({ theme }) => theme.cores.primaria};
   color: ${({ theme }) => theme.cores.sobrePrimaria};
+  font-variant-numeric: tabular-nums;
   transition: background ${({ theme }) => theme.movimento.estado};
+
+  ${({ theme }) => theme.media.md} {
+    flex: 0 1 auto;
+    min-width: 240px;
+  }
 
   &:hover {
     background: ${({ theme }) => theme.cores.primariaContainer};
+  }
+`;
+
+export const BotaoVerPedido = styled(Link)`
+  ${({ theme }) => theme.tipografia.labelMd}
+  flex-shrink: 0;
+  padding: 14px ${({ theme }) => theme.espacos.md};
+  border-radius: ${({ theme }) => theme.raios.pilula};
+  background: ${({ theme }) => theme.cores.superficieBaixa};
+  color: ${({ theme }) => theme.cores.primaria};
+  transition: background ${({ theme }) => theme.movimento.estado};
+
+  &:hover {
+    background: ${({ theme }) => theme.cores.superficieMedia};
   }
 `;
 

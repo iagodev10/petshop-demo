@@ -65,26 +65,28 @@ export function EscolherServicosPage() {
                 ))}
               </S.Lista>
 
-              <S.Resumo>
-                <div>
-                  <S.Contagem>
-                    {quantidade} {quantidade === 1 ? 'serviço selecionado' : 'serviços selecionados'}{' '}
-                    • {rotulosPorte[pet.porte]}
-                  </S.Contagem>
-                  <S.Total>Total: {formatarMoeda(total)}</S.Total>
-                </div>
+              <S.BarraFixa>
+                <S.Resumo>
+                  <div>
+                    <S.Contagem>
+                      {quantidade} {quantidade === 1 ? 'serviço selecionado' : 'serviços selecionados'}{' '}
+                      • {rotulosPorte[pet.porte]}
+                    </S.Contagem>
+                    <S.Total>Total: {formatarMoeda(total)}</S.Total>
+                  </div>
 
-                <S.BotaoContinuar
-                  type="button"
-                  disabled={quantidade === 0}
-                  onClick={() => navigate('/agenda/horario')}
-                >
-                  Escolher data e hora
-                  <span className="material-symbols-outlined" aria-hidden="true">
-                    arrow_forward
-                  </span>
-                </S.BotaoContinuar>
-              </S.Resumo>
+                  <S.BotaoContinuar
+                    type="button"
+                    disabled={quantidade === 0}
+                    onClick={() => navigate('/agenda/horario')}
+                  >
+                    Escolher data e hora
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      arrow_forward
+                    </span>
+                  </S.BotaoContinuar>
+                </S.Resumo>
+              </S.BarraFixa>
             </>
           )}
         </S.Coluna>

@@ -4,6 +4,11 @@ export const Coluna = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.espacos.lg};
+  padding-bottom: 148px;
+
+  ${({ theme }) => theme.media.md} {
+    padding-bottom: 112px;
+  }
 `;
 
 export const Titulo = styled.h1`
@@ -28,11 +33,24 @@ export const Lista = styled.div`
 
 /* ---------- Resumo com o total ---------- */
 
+export const BarraFixa = styled.div`
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  padding: 0 ${({ theme }) => theme.espacos.md} calc(12px + env(safe-area-inset-bottom));
+  pointer-events: none;
+`;
+
 export const Resumo = styled.div`
+  pointer-events: auto;
+  max-width: ${({ theme }) => theme.larguraFoco};
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: ${({ theme }) => theme.espacos.md};
-  padding: ${({ theme }) => theme.espacos.lg};
+  gap: ${({ theme }) => theme.espacos.sm};
+  padding: ${({ theme }) => theme.espacos.md};
   border-radius: ${({ theme }) => theme.raios.xxl};
   background: ${({ theme }) => theme.cores.primaria};
   color: ${({ theme }) => theme.cores.sobrePrimaria};
@@ -42,6 +60,8 @@ export const Resumo = styled.div`
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    gap: ${({ theme }) => theme.espacos.md};
+    padding: ${({ theme }) => theme.espacos.md} ${({ theme }) => theme.espacos.lg};
   }
 `;
 

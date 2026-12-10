@@ -11,19 +11,6 @@ const emHorario = (dias, hora) => {
 // { id, petId, tutorId, servicos: ['banho'], inicio (ISO), total, usouPlano, valorAPagar, status }
 // status: 'confirmado' | 'concluido' | 'cancelado'
 export const agendamentosSeed = [
-  // Agendamento futuro da Mel (cliente da demo)
-  {
-    id: 'ag-1',
-    petId: 'pet-2',
-    tutorId: 'tutor-1',
-    servicos: ['banho', 'hidratacao'],
-    inicio: emHorario(3, '14:30'),
-    total: 95,
-    usouPlano: false,
-    valorAPagar: 95,
-    status: 'confirmado',
-  },
-
   // Histórico do tutor da demo (para a aba Histórico já começar com exemplos)
   {
     id: 'ag-hist-1',

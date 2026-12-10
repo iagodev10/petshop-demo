@@ -1,3 +1,4 @@
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { rotulosPorte } from '../../config/portes';
 import * as S from './PetOpcao.styles';
 
@@ -9,15 +10,18 @@ export function PetOpcao({ pet, selecionado, onEscolher }) {
       $ativo={selecionado}
       onClick={() => onEscolher(pet.id)}
     >
-      {pet.foto ? (
-        <S.Foto src={pet.foto} alt={pet.nome} />
-      ) : (
-        <S.FotoVazia>
-          <span className="material-symbols-outlined" aria-hidden="true">
-            pets
-          </span>
-        </S.FotoVazia>
-      )}
+      <ImagemSegura
+        src={pet.foto}
+        alt={pet.nome}
+        ComponenteImagem={S.Foto}
+        fallback={
+          <S.FotoVazia>
+            <span className="material-symbols-outlined" aria-hidden="true">
+              pets
+            </span>
+          </S.FotoVazia>
+        }
+      />
 
       <S.Info>
         <S.Linha>

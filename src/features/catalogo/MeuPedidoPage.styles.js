@@ -250,3 +250,18 @@ export const BotaoExplorar = styled(Link)`
     background: ${({ theme }) => theme.cores.primariaContainer};
   }
 `;
+
+export const BotaoContinuar = styled(Link)`
+  ${({ theme }) => theme.tipografia.labelMd}
+  width: 100%;
+  padding: 12px ${({ theme }) => theme.espacos.lg};
+  text-align: center;
+  border-radius: ${({ theme }) => theme.raios.pilula};
+  background: ${({ theme }) => theme.cores.superficieBaixa};
+  color: ${({ theme }) => theme.cores.sobreFundo};
+  transition: background ${({ theme }) => theme.movimento.estado};
+
+  &:hover {
+    background: ${({ theme }) => theme.cores.superficieMedia};
+  }
+`;

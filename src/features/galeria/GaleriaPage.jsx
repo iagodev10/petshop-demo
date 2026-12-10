@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { useAgendamento } from '../agenda/AgendamentoContext';
 import { useGaleria } from './useGaleria';
 import * as S from './GaleriaPage.styles';
@@ -74,15 +75,18 @@ export function GaleriaPage() {
               type="button"
               onClick={() => setSelecionado(item)}
             >
-              {item.imagem ? (
-                <S.Foto src={item.imagem} alt={item.alt} />
-              ) : (
-                <S.FotoVazia>
-                  <span className="material-symbols-outlined" aria-hidden="true">
-                    pets
-                  </span>
-                </S.FotoVazia>
-              )}
+              <ImagemSegura
+                src={item.imagem}
+                alt={item.alt}
+                ComponenteImagem={S.Foto}
+                fallback={
+                  <S.FotoVazia>
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      pets
+                    </span>
+                  </S.FotoVazia>
+                }
+              />
 
               <S.SeloEspecie>
                 {item.especie === 'gato' ? 'Gatos' : 'Cães'}
@@ -108,15 +112,18 @@ export function GaleriaPage() {
         >
           <S.JanelaModal>
             <S.CaixaFotoModal>
-              {selecionado.imagem ? (
-                <S.FotoModal src={selecionado.imagem} alt={selecionado.alt} />
-              ) : (
-                <S.FotoVazia>
-                  <span className="material-symbols-outlined" aria-hidden="true">
-                    pets
-                  </span>
-                </S.FotoVazia>
-              )}
+              <ImagemSegura
+                src={selecionado.imagem}
+                alt={selecionado.alt}
+                ComponenteImagem={S.FotoModal}
+                fallback={
+                  <S.FotoVazia>
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                      pets
+                    </span>
+                  </S.FotoVazia>
+                }
+              />
               <S.BotaoFechar
                 type="button"
                 aria-label="Fechar"

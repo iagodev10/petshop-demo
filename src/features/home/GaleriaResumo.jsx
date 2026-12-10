@@ -1,3 +1,4 @@
+import { ImagemSegura } from '../../components/ui/ImagemSegura';
 import { galeria } from '../../services/mock/dados/galeria';
 import * as C from './ResumoCard.styles';
 import * as S from './GaleriaResumo.styles';
@@ -21,12 +22,17 @@ export function GaleriaResumo() {
         {/* slice(0, 3) pega só os 3 primeiros da lista */}
         {galeria.slice(0, 3).map((pet) => (
           <S.Item key={pet.id} to="/galeria">
-            <S.Foto
+            <ImagemSegura
               src={pet.imagem}
               alt={pet.alt}
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
+              ComponenteImagem={S.Foto}
+              fallback={
+                <S.FotoVazia>
+                  <span className="material-symbols-outlined" aria-hidden="true">
+                    pets
+                  </span>
+                </S.FotoVazia>
+              }
             />
           </S.Item>
         ))}
