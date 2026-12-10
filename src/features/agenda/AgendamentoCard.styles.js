@@ -5,6 +5,10 @@ const estilosSelo = {
     background: ${({ theme }) => theme.cores.sucessoContainer};
     color: ${({ theme }) => theme.cores.sobreSucessoContainer};
   `,
+  em_atendimento: css`
+    background: ${({ theme }) => theme.cores.avisoContainer};
+    color: ${({ theme }) => theme.cores.sobreAvisoContainer};
+  `,
   concluido: css`
     background: ${({ theme }) => theme.cores.superficieMedia};
     color: ${({ theme }) => theme.cores.sobreFundo};

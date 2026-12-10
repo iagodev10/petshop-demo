@@ -12,7 +12,12 @@ const CHAVE = 'petshop:pets';
 function comProximoAgendamento(pet) {
   const agora = new Date();
   const futuros = lerAgendamentos()
-    .filter((a) => a.petId === pet.id && a.status === 'confirmado' && new Date(a.inicio) > agora)
+    .filter(
+      (a) =>
+        a.petId === pet.id &&
+        (a.status === 'em_atendimento' ||
+          (a.status === 'confirmado' && new Date(a.inicio) > agora))
+    )
     .sort((a, b) => new Date(a.inicio) - new Date(b.inicio));
 
   return { ...pet, proximoAgendamento: futuros[0]?.inicio ?? null };

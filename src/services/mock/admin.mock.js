@@ -3,7 +3,12 @@ import { ptBR } from 'date-fns/locale';
 import { rotulosPorte } from '../../config/portes';
 import { servicos as catalogoServicos } from '../../config/servicos';
 import { calcularLembretePet } from '../../lib/proximoBanho';
-import { lerAgendamentos } from './agendamentos.mock';
+import {
+  atualizarStatusAgendamentoAdmin,
+  lerAgendamentos,
+  lerStatusDemoAdmin,
+} from './agendamentos.mock';
+import { agendamentosSeed } from './dados/agendamentos';
 import { assinaturasSeed } from './dados/assinaturas';
 import {
   agendaHojeDemo,
@@ -35,12 +40,18 @@ function montarAgendaDaData(dataIso) {
   const pets = lerLista(CHAVE_PETS, petsSeed);
   const mapaPets = Object.fromEntries(pets.map((p) => [p.id, p]));
   const agendamentos = lerAgendamentos();
+  const statusDemo = lerStatusDemoAdmin();
   const tutor = lerTutor();
 
-  const base = dataIso === hojeIso ? [...agendaHojeDemo] : [];
+  const base =
+    dataIso === hojeIso
+      ? agendaHojeDemo.map((item) => ({
+          ...item,
+          status: statusDemo[item.id] ?? item.status,
+        }))
+      : [];
 
   const extras = agendamentos
-    .filter((ag) => ag.status !== 'cancelado')
     .filter((ag) => format(new Date(ag.inicio), 'yyyy-MM-dd') === dataIso)
     .map((ag, indice) => {
       const horario = format(new Date(ag.inicio), 'HH:mm');
@@ -55,7 +66,7 @@ function montarAgendaDaData(dataIso) {
           servicos: formatarServicos(ag.servicos),
           tutorNome: cliente.tutorNome,
           plano: false,
-          status: 'confirmado',
+          status: ag.status,
         };
       }
 
@@ -69,7 +80,7 @@ function montarAgendaDaData(dataIso) {
         servicos: formatarServicos(ag.servicos),
         tutorNome: tutor.nome,
         plano: !!(ag.usouPlano || ag.usouBeneficioPlano),
-        status: ag.status === 'concluido' ? 'concluido' : 'confirmado',
+        status: ag.status,
       };
     });
 
@@ -81,7 +92,9 @@ export const adminMock = {
     await delay();
     const hojeIso = format(new Date(), 'yyyy-MM-dd');
     const agendaHoje = montarAgendaDaData(hojeIso);
+    const statusDemo = lerStatusDemoAdmin();
     const tutor = lerTutor();
+
     const assinaturas = lerLista(CHAVE_ASSINATURAS, assinaturasSeed).filter(
       (a) => a.status === 'ativa'
     );
@@ -89,6 +102,14 @@ export const adminMock = {
     const valorExtraPlanos = assinaturas
       .slice(assinaturasSeed.length)
       .reduce((soma, item) => soma + (item.valorMensal || 0), 0);
+
+    const agendamentos = lerAgendamentos();
+    const concluidosSeed = agendamentosSeed.filter((a) => a.status === 'concluido').length;
+    const concluidosReais = agendamentos.filter((a) => a.status === 'concluido').length;
+    const concluidosDemoExtras = agendaHojeDemo.filter(
+      (item) => item.status !== 'concluido' && statusDemo[item.id] === 'concluido'
+    ).length;
+    const banhosExtras = Math.max(0, concluidosReais - concluidosSeed) + concluidosDemoExtras;
 
     const pets = lerLista(CHAVE_PETS, petsSeed);
     const lembretesPets = pets
@@ -107,6 +128,7 @@ export const adminMock = {
       }));
 
     const mesAtual = capitalizar(format(new Date(), "MMMM 'de' yyyy", { locale: ptBR }));
+    const ativosHoje = agendaHoje.filter((item) => item.status !== 'cancelado');
 
     return {
       referenciaMes: mesAtual,
@@ -115,12 +137,12 @@ export const adminMock = {
         variacaoReceita: kpisBaseAdmin.variacaoReceita,
         assinantesAtivos: kpisBaseAdmin.assinantesAtivos + extrasAssinaturas,
         retencao: kpisBaseAdmin.retencao,
-        banhosMes: kpisBaseAdmin.banhosMes,
-        agendadosHoje: Math.max(14, agendaHoje.length),
+        banhosMes: kpisBaseAdmin.banhosMes + banhosExtras,
+        agendadosHoje: ativosHoje.length,
       },
-      horariosHoje: agendaHoje
+      horariosHoje: ativosHoje
         .filter((item) => item.status !== 'concluido')
-        .slice(0, 3),
+        .slice(0, 4),
       lembretesHoje: [...lembretesPets, lembreteExtraDemo].slice(0, 3),
     };
   },
@@ -128,5 +150,10 @@ export const adminMock = {
   async listarAgendaDia(dataIso) {
     await delay();
     return montarAgendaDaData(dataIso);
+  },
+
+  async atualizarStatusAtendimento(id, status) {
+    await delay(200);
+    return atualizarStatusAgendamentoAdmin(id, status);
   },
 };

@@ -37,7 +37,7 @@ export function MeusAgendamentosPage() {
 
     for (const item of agendamentos ?? []) {
       const ehFuturo = new Date(item.inicio).getTime() >= agora;
-      if (item.status === 'confirmado' && ehFuturo) {
+      if (item.status === 'em_atendimento' || (item.status === 'confirmado' && ehFuturo)) {
         listaProximos.push(item);
       } else {
         listaHistorico.push(item);

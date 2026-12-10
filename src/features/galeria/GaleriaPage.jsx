@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useAgendamento } from '../agenda/AgendamentoContext';
 import { useGaleria } from './useGaleria';
 import * as S from './GaleriaPage.styles';
 
@@ -10,6 +11,7 @@ const filtros = [
 
 export function GaleriaPage() {
   const { data: itens, isLoading, isError } = useGaleria();
+  const { atualizar } = useAgendamento();
   const [filtro, setFiltro] = useState('todos');
   const [selecionado, setSelecionado] = useState(null);
 
@@ -135,7 +137,20 @@ export function GaleriaPage() {
                   {selecionado.servicoCompleto || selecionado.servico}
                 </S.ServicoModal>
               </div>
-              <S.BotaoAgendar to="/agenda">Agendar igual</S.BotaoAgendar>
+              <S.BotaoAgendar
+                to="/agenda"
+                onClick={() =>
+                  atualizar({
+                    petId: null,
+                    servicos: selecionado.servicos ?? ['banho'],
+                    data: null,
+                    hora: null,
+                    remarcarDeId: null,
+                  })
+                }
+              >
+                Agendar igual
+              </S.BotaoAgendar>
             </S.RodapeModal>
           </S.JanelaModal>
         </S.FundoModal>

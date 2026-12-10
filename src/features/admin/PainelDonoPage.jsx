@@ -1,9 +1,11 @@
 import { formatarMoeda } from '../../lib/formatarMoeda';
+import { useAtualizarStatusAtendimento } from './useAtualizarStatusAtendimento';
 import { usePainelAdmin } from './usePainelAdmin';
 import * as S from './PainelDonoPage.styles';
 
 export function PainelDonoPage() {
   const { data: painel, isLoading, isError } = usePainelAdmin();
+  const atualizarStatus = useAtualizarStatusAtendimento();
 
   return (
     <S.Conteudo>
@@ -49,7 +51,8 @@ export function PainelDonoPage() {
               <S.RotuloKpi>Banhos realizados no mês</S.RotuloKpi>
               <S.ValorKpi>{painel.kpis.banhosMes} banhos</S.ValorKpi>
               <S.DetalheKpi>
-                {painel.kpis.agendadosHoje} agendados para hoje
+                {painel.kpis.agendadosHoje}{' '}
+                {painel.kpis.agendadosHoje === 1 ? 'agendado para hoje' : 'agendados para hoje'}
               </S.DetalheKpi>
             </S.CardKpi>
           </S.GradeKpis>
@@ -61,31 +64,60 @@ export function PainelDonoPage() {
                 <S.LinkPainel to="/admin/agenda">Ver tudo</S.LinkPainel>
               </S.CabecalhoPainel>
 
-              <S.ListaLinhas>
-                {painel.horariosHoje.map((item) => {
-                  const emAtendimento = item.status === 'em_atendimento';
-                  return (
-                    <S.LinhaItem key={item.id}>
-                      <S.EsquerdaHorario>
-                        <S.Hora>{item.horario}</S.Hora>
-                        <div>
-                          <S.TituloItem>
-                            {item.petNome} ({item.raca})
-                          </S.TituloItem>
-                          <S.SubtituloItem>
-                            {item.servicos} •{' '}
-                            {item.plano ? 'Plano Mensal' : item.tutorNome}
-                          </S.SubtituloItem>
-                        </div>
-                      </S.EsquerdaHorario>
+              {painel.horariosHoje.length === 0 ? (
+                <S.VazioPainel>Nenhum atendimento pendente para hoje.</S.VazioPainel>
+              ) : (
+                <S.ListaLinhas>
+                  {painel.horariosHoje.map((item) => {
+                    const emAtendimento = item.status === 'em_atendimento';
+                    return (
+                      <S.LinhaItem key={item.id}>
+                        <S.EsquerdaHorario>
+                          <S.Hora>{item.horario}</S.Hora>
+                          <div>
+                            <S.TituloItem>
+                              {item.petNome} ({item.raca})
+                            </S.TituloItem>
+                            <S.SubtituloItem>
+                              {item.servicos} • {item.tutorNome}
+                              {item.plano ? ' • Plano Mensal' : ''}
+                            </S.SubtituloItem>
+                          </div>
+                        </S.EsquerdaHorario>
 
-                      <S.SeloStatus $ativo={emAtendimento}>
-                        {emAtendimento ? 'Em atendimento' : 'Confirmado'}
-                      </S.SeloStatus>
-                    </S.LinhaItem>
-                  );
-                })}
-              </S.ListaLinhas>
+                        <S.DireitaHorario>
+                          <S.SeloStatus $ativo={emAtendimento}>
+                            {emAtendimento ? 'Em atendimento' : 'Confirmado'}
+                          </S.SeloStatus>
+
+                          {!emAtendimento ? (
+                            <S.BotaoAcaoAdmin
+                              type="button"
+                              disabled={atualizarStatus.isPending}
+                              onClick={() =>
+                                atualizarStatus.mutate({ id: item.id, status: 'em_atendimento' })
+                              }
+                            >
+                              Iniciar
+                            </S.BotaoAcaoAdmin>
+                          ) : (
+                            <S.BotaoAcaoAdmin
+                              type="button"
+                              $primario
+                              disabled={atualizarStatus.isPending}
+                              onClick={() =>
+                                atualizarStatus.mutate({ id: item.id, status: 'concluido' })
+                              }
+                            >
+                              Concluir
+                            </S.BotaoAcaoAdmin>
+                          )}
+                        </S.DireitaHorario>
+                      </S.LinhaItem>
+                    );
+                  })}
+                </S.ListaLinhas>
+              )}
             </S.Painel>
 
             <S.Painel>

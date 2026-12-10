@@ -15,4 +15,14 @@ export const adminApi = {
     if (!resposta.ok) throw new Error('Erro ao carregar agenda do dia');
     return resposta.json();
   },
+
+  async atualizarStatusAtendimento(id, status) {
+    const resposta = await fetch(`${BASE_URL}/admin/agendamentos/${id}/status`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status }),
+    });
+    if (!resposta.ok) throw new Error('Erro ao atualizar status do atendimento');
+    return resposta.json();
+  },
 };

@@ -206,9 +206,48 @@ export const SeloStatus = styled.span`
   padding: 4px 10px;
   border-radius: ${({ theme }) => theme.raios.pilula};
   background: ${({ theme, $ativo }) =>
-    $ativo ? theme.cores.sucessoContainer : theme.cores.superficieMedia};
+    $ativo ? theme.cores.avisoContainer : theme.cores.superficieMedia};
   color: ${({ theme, $ativo }) =>
-    $ativo ? theme.cores.sobreSucessoContainer : theme.cores.sobreFundo};
+    $ativo ? theme.cores.sobreAvisoContainer : theme.cores.sobreFundo};
+`;
+
+export const DireitaHorario = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: ${({ theme }) => theme.espacos.xs};
+`;
+
+export const BotaoAcaoAdmin = styled.button`
+  ${({ theme }) => theme.tipografia.labelSm}
+  padding: 6px 12px;
+  border-radius: ${({ theme }) => theme.raios.pilula};
+  background: ${({ theme, $primario }) =>
+    $primario ? theme.cores.primaria : theme.cores.superficieMaisBaixa};
+  color: ${({ theme, $primario }) =>
+    $primario ? theme.cores.sobrePrimaria : theme.cores.sobreFundo};
+  border: 1px solid
+    ${({ theme, $primario }) =>
+      $primario ? theme.cores.primaria : theme.cores.contornoSuave};
+  transition: background ${({ theme }) => theme.movimento.estado},
+    opacity ${({ theme }) => theme.movimento.estado};
+
+  &:hover:not(:disabled) {
+    background: ${({ theme, $primario }) =>
+      $primario ? theme.cores.primariaContainer : theme.cores.superficieMedia};
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+`;
+
+export const VazioPainel = styled.p`
+  ${({ theme }) => theme.tipografia.bodyMd}
+  padding: ${({ theme }) => theme.espacos.md} 0;
+  text-align: center;
+  color: ${({ theme }) => theme.cores.sobreSuperficieVariante};
 `;
 
 export const BotaoWhatsapp = styled(Link)`

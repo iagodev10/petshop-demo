@@ -5,6 +5,7 @@ import * as S from './AgendamentoCard.styles';
 
 const rotulosStatus = {
   confirmado: 'Confirmado',
+  em_atendimento: 'Em atendimento',
   concluido: 'Concluído',
   cancelado: 'Cancelado',
 };
@@ -64,6 +65,8 @@ export function AgendamentoCard({
     );
   }
 
+  const emAtendimento = agendamento.status === 'em_atendimento';
+
   return (
     <S.Cartao>
       <S.Topo>
@@ -75,20 +78,24 @@ export function AgendamentoCard({
           </S.Info>
         </S.Esquerda>
 
-        <S.Selo $variante="confirmado">{rotulosStatus.confirmado}</S.Selo>
+        <S.Selo $variante={emAtendimento ? 'em_atendimento' : 'confirmado'}>
+          {emAtendimento ? rotulosStatus.em_atendimento : rotulosStatus.confirmado}
+        </S.Selo>
       </S.Topo>
 
       <S.Rodape>
         <S.Pagamento>{pagamento}</S.Pagamento>
 
-        <S.Acoes>
-          <S.BotaoRemarcar type="button" onClick={() => onRemarcar(agendamento)}>
-            Remarcar
-          </S.BotaoRemarcar>
-          <S.BotaoCancelar type="button" onClick={() => onCancelar(agendamento)}>
-            Cancelar
-          </S.BotaoCancelar>
-        </S.Acoes>
+        {!emAtendimento && (
+          <S.Acoes>
+            <S.BotaoRemarcar type="button" onClick={() => onRemarcar(agendamento)}>
+              Remarcar
+            </S.BotaoRemarcar>
+            <S.BotaoCancelar type="button" onClick={() => onCancelar(agendamento)}>
+              Cancelar
+            </S.BotaoCancelar>
+          </S.Acoes>
+        )}
       </S.Rodape>
     </S.Cartao>
   );
